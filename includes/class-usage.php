@@ -211,6 +211,14 @@ class Visigate_Usage {
 				'elementor_library' => __( 'Elementor template', 'visigate' ),
 			);
 			$d['title'] = '' !== $post->post_title ? $post->post_title : __( '(no title)', 'visigate' );
+			if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
+				$language = apply_filters( 'wpml_post_language_details', null, $post->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+				$name     = is_array( $language ) ? ( $language['display_name'] ?? $language['language_code'] ?? '' ) : '';
+				if ( is_string( $name ) && '' !== $name ) {
+					/* translators: 1: post title, 2: language name. */
+					$d['title'] = sprintf( __( '%1$s (%2$s)', 'visigate' ), $d['title'], $name );
+				}
+			}
 			$d['type']  = $labels[ $post->post_type ] ?? ( $type ? $type->labels->singular_name : $post->post_type );
 			$d['edit']  = (string) get_edit_post_link( $post->ID, 'raw' );
 			if ( ! empty( $use['how']['elementor'] ) && current_user_can( 'edit_post', $post->ID ) ) {

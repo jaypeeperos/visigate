@@ -339,7 +339,8 @@ class Visigate_Engine {
 			return false;
 		}
 		// Do not let a custom/deleted term turn a negative Free condition into a match.
-		$valid = get_terms( array( 'taxonomy' => $taxonomies, 'include' => $ids, 'hide_empty' => false, 'fields' => 'ids' ) );
+		// suppress_filters prevents WPML from filtering out valid term IDs belonging to another language.
+		$valid = get_terms( array( 'taxonomy' => $taxonomies, 'include' => $ids, 'hide_empty' => false, 'fields' => 'ids', 'suppress_filters' => true ) );
 		if ( is_wp_error( $valid ) || array_diff( $ids, array_map( 'intval', $valid ) ) ) {
 			return false;
 		}

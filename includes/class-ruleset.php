@@ -288,16 +288,26 @@ class Visigate_Ruleset {
 				)
 			);
 			foreach ( $posts as $post ) {
-				$title  = sanitize_text_field( $post->post_title );
+				$title = sanitize_text_field( $post->post_title );
+				$title = '' !== $title ? $title : __( '(no title)', 'visigate' );
+				$meta  = sprintf(
+					/* translators: 1: singular post type label, 2: post ID. */
+					__( '%1$s #%2$d', 'visigate' ),
+					$types[ $post->post_type ]->labels->singular_name,
+					$post->ID
+				);
+				if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
+					$language = apply_filters( 'wpml_post_language_details', null, $post->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+					$name     = is_array( $language ) ? ( $language['display_name'] ?? $language['language_code'] ?? '' ) : '';
+					if ( is_string( $name ) && '' !== $name ) {
+						/* translators: 1: post type and ID, 2: language name. */
+						$meta = sprintf( __( '%1$s, %2$s', 'visigate' ), $meta, $name );
+					}
+				}
 				$rows[] = array(
 					'id'    => (int) $post->ID,
-					'label' => sprintf(
-						/* translators: 1: post title, 2: singular post type label, 3: post ID. */
-						__( '%1$s (%2$s #%3$d)', 'visigate' ),
-						'' !== $title ? $title : __( '(no title)', 'visigate' ),
-						$types[ $post->post_type ]->labels->singular_name,
-						$post->ID
-					),
+					/* translators: 1: post title, 2: post type, ID and optional language. */
+					'label' => sprintf( __( '%1$s (%2$s)', 'visigate' ), $title, $meta ),
 				);
 			}
 		}

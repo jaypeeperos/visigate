@@ -430,21 +430,67 @@ class Visigate_View_As {
 		);
 	}
 
-	/** Pages offered in the Page list: home page, then published pages. */
+	/** Pages offered in the Page list: home page, then published pages and translations. */
 	private static function page_choices( $current ) {
-		$choices = array( home_url( '/' ) => __( 'Home page', 'visigate' ) );
-		$pages   = get_pages( array( 'sort_column' => 'menu_order,post_title', 'number' => 150 ) );
+		$wpml    = defined( 'ICL_SITEPRESS_VERSION' );
+		$choices = array();
+		if ( $wpml ) {
+			$languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+			if ( is_array( $languages ) ) {
+				foreach ( $languages as $code => $lang ) {
+					$lang_code = is_string( $lang['code'] ?? null ) ? $lang['code'] : ( is_string( $lang['language_code'] ?? null ) ? $lang['language_code'] : (string) $code );
+					if ( '' === $lang_code ) {
+						continue;
+					}
+					$home_url = (string) apply_filters( 'wpml_permalink', home_url( '/' ), $lang_code ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+					if ( '' === $home_url || isset( $choices[ $home_url ] ) ) {
+						continue;
+					}
+					$name = $lang['translated_name'] ?? $lang['native_name'] ?? $lang_code;
+					$choices[ $home_url ] = ( is_string( $name ) && '' !== $name )
+						/* translators: %s: language name. */
+						? sprintf( __( 'Home page (%s)', 'visigate' ), $name )
+						: __( 'Home page', 'visigate' );
+				}
+			}
+		}
+		if ( ! $choices ) {
+			$choices[ home_url( '/' ) ] = __( 'Home page', 'visigate' );
+		}
+		if ( $wpml ) {
+			// Query all languages without changing the language of the admin request.
+			$pages = get_posts( array(
+				'post_type'        => 'page',
+				'post_status'      => 'publish',
+				'posts_per_page'   => 150,
+				'orderby'          => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
+				'suppress_filters' => false,
+				'lang'             => 'all',
+			) );
+		} else {
+			$pages = get_pages( array( 'sort_column' => 'menu_order,post_title', 'number' => 150 ) );
+		}
 		foreach ( (array) $pages as $p ) {
 			$url = (string) get_permalink( $p );
 			if ( $url && ! isset( $choices[ $url ] ) ) {
-				$choices[ $url ] = '' !== $p->post_title ? $p->post_title : __( '(no title)', 'visigate' );
+				$title = '' !== $p->post_title ? $p->post_title : __( '(no title)', 'visigate' );
+				if ( $wpml ) {
+					$language = apply_filters( 'wpml_post_language_details', null, $p->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+					$name     = $language['display_name'] ?? $language['language_code'] ?? '';
+					if ( is_string( $name ) && '' !== $name ) {
+						/* translators: 1: page title, 2: language name. */
+						$title = sprintf( __( '%1$s (%2$s)', 'visigate' ), $title, $name );
+					}
+				}
+				$choices[ $url ] = $title;
 			}
 		}
 		if ( function_exists( 'wc_get_page_id' ) ) {
 			foreach ( array( 'shop', 'cart', 'myaccount' ) as $wc ) {
-				$id = (int) wc_get_page_id( $wc );
-				if ( $id > 0 && get_permalink( $id ) ) {
-					$choices[ (string) get_permalink( $id ) ] = get_the_title( $id );
+				$id  = (int) wc_get_page_id( $wc );
+				$url = $id > 0 ? (string) get_permalink( $id ) : '';
+				if ( $url && ( ! $wpml || ! isset( $choices[ $url ] ) ) ) {
+					$choices[ $url ] = get_the_title( $id );
 				}
 			}
 		}
