@@ -36,6 +36,7 @@ function is_singular( $types = '' ) {
 }
 function get_queried_object_id() { return $GLOBALS['vg_query']['id']; }
 function get_post_type( $id ) { return $GLOBALS['vg_posts'][ $id ]['type'] ?? false; }
+function has_filter( $name ) { return ! empty( $GLOBALS['hooks'][ $name ] ); }
 function is_post_type_archive( $types = '' ) { return false; }
 foreach ( array( 'front_page' => 'is_front_page', 'posts_page' => 'is_home', 'archive' => 'is_archive', 'category' => 'is_category', 'tag' => 'is_tag', 'taxonomy' => 'is_tax', 'author' => 'is_author', 'date' => 'is_date', 'search' => 'is_search', '404' => 'is_404', 'attachment' => 'is_attachment', 'page' => 'is_page' ) as $key => $fn ) {
 	if ( ! function_exists( $fn ) ) {

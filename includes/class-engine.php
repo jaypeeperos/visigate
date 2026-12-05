@@ -255,7 +255,7 @@ class Visigate_Engine {
 			// "is any of" is false and "is none of" is true.
 			case 'specific_post':
 				$post_id = self::subject_id();
-				$hit     = $post_id > 0 && in_array( (string) $post_id, array_map( 'strval', (array) $v ), true );
+				$hit     = $post_id > 0 && array_intersect( self::language_neutral_post_ids( array( $post_id ) ), self::language_neutral_post_ids( array_filter( array_map( 'absint', (array) $v ) ) ) );
 				return ( 'is_any' === $op ) ? $hit : ! $hit;
 
 			case 'post_author':
@@ -338,12 +338,18 @@ class Visigate_Engine {
 		if ( ! $ids || in_array( 0, $ids, true ) ) {
 			return false;
 		}
-		// Do not let a custom/deleted term turn a negative Free condition into a match.
-		// suppress_filters prevents WPML from filtering out valid term IDs belonging to another language.
-		$valid = get_terms( array( 'taxonomy' => $taxonomies, 'include' => $ids, 'hide_empty' => false, 'fields' => 'ids', 'suppress_filters' => true ) );
-		if ( is_wp_error( $valid ) || array_diff( $ids, array_map( 'intval', $valid ) ) ) {
-			return false;
+		// Do not let a custom/deleted term turn a negative Free condition into a match. Each ID is
+		// looked up on its own: get_terms( include ) is filtered to the current language by WPML,
+		// so it would drop the terms of the language the rule was saved in.
+		$wanted = array();
+		foreach ( $ids as $id ) {
+			$term = get_term( $id );
+			if ( ! $term instanceof WP_Term || ! in_array( $term->taxonomy, $taxonomies, true ) ) {
+				return false;
+			}
+			$wanted[ $id ] = $term->taxonomy;
 		}
+		$ids = self::language_neutral_term_ids( $wanted );
 		if ( null !== self::subject() ) {
 			// A loop item: its own terms, never the page around it.
 			if ( ! self::subject() ) {
@@ -366,11 +372,80 @@ class Visigate_Engine {
 		}
 		$found = array();
 		foreach ( $terms as $term ) {
-			$found[] = (int) $term->term_id;
-			$found = array_merge( $found, get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) );
+			$found[ (int) $term->term_id ] = $term->taxonomy;
+			foreach ( get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) as $ancestor ) {
+				$found[ (int) $ancestor ] = $term->taxonomy;
+			}
 		}
-		$hit = (bool) array_intersect( $found, $ids );
+		$hit = (bool) array_intersect( self::language_neutral_term_ids( $found ), $ids );
 		return 'is_any' === $op ? $hit : ! $hit;
+	}
+
+	/**
+	 * Multilingual sites (WPML, Polylang): each post ID plus the ID of its default-language version,
+	 * so a rule saved with one language's IDs also matches the translations. Compare two lists that
+	 * both went through this. Without a multilingual plugin the IDs come back unchanged.
+	 *
+	 * @param int[] $ids Post IDs.
+	 * @return int[]
+	 */
+	public static function language_neutral_post_ids( $ids ) {
+		$map  = array();
+		$lazy = ! defined( 'ICL_SITEPRESS_VERSION' ) && ! function_exists( 'pll_default_language' ) && ! has_filter( 'visigate_language_neutral_ids' );
+		foreach ( (array) $ids as $id ) {
+			$id = (int) $id;
+			if ( $id > 0 ) {
+				$map[ $id ] = $lazy ? '' : (string) get_post_type( $id ); // No post lookups on single-language sites.
+			}
+		}
+		return self::language_neutral_ids( $map, 'post' );
+	}
+
+	/**
+	 * The term counterpart of language_neutral_post_ids().
+	 *
+	 * @param array $terms Term ID => taxonomy.
+	 * @return int[]
+	 */
+	public static function language_neutral_term_ids( $terms ) {
+		return self::language_neutral_ids( (array) $terms, 'term' );
+	}
+
+	/** @param array $map ID => post type or taxonomy. @param string $kind 'post' or 'term'. */
+	private static function language_neutral_ids( $map, $kind ) {
+		$out = array();
+		foreach ( $map as $id => $type ) {
+			$id    = (int) $id;
+			$out[] = $id;
+			if ( ! $id || '' === (string) $type ) {
+				continue;
+			}
+			$default = 0;
+			if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
+				$lang = apply_filters( 'wpml_default_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+				if ( is_string( $lang ) && '' !== $lang ) {
+					$default = (int) apply_filters( 'wpml_object_id', $id, $type, true, $lang ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
+				}
+			} elseif ( function_exists( 'pll_default_language' ) ) {
+				$lang = pll_default_language();
+				if ( 'post' === $kind && function_exists( 'pll_get_post' ) ) {
+					$default = (int) pll_get_post( $id, $lang );
+				} elseif ( 'term' === $kind && function_exists( 'pll_get_term' ) ) {
+					$default = (int) pll_get_term( $id, $lang );
+				}
+			}
+			if ( $default > 0 ) {
+				$out[] = $default;
+			}
+		}
+		/**
+		 * Filter the language-neutral IDs, e.g. to support another multilingual plugin.
+		 *
+		 * @param int[]  $out  The IDs and their default-language IDs.
+		 * @param array  $map  ID => post type or taxonomy.
+		 * @param string $kind 'post' or 'term'.
+		 */
+		return array_values( array_unique( array_map( 'intval', (array) apply_filters( 'visigate_language_neutral_ids', $out, $map, $kind ) ) ) );
 	}
 
 	/**

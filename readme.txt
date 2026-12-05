@@ -4,7 +4,7 @@ Tags: conditional content, visibility, elementor, block editor, personalization
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,11 @@ Yes. Visigate Pro is a separate plugin sold outside WordPress.org. This plugin d
 
 == Changelog ==
 
+= 1.6.3 =
+* Fix: WPML: Categories / tags rules now match translated posts. A rule saved with one language's terms matches the translations of those terms, so translated posts no longer hide the content.
+* Fix: WPML: Specific Page or Post rules match the translations of the selected pages and posts.
+* New: `Visigate_Engine::language_neutral_post_ids()` / `language_neutral_term_ids()` and the `visigate_language_neutral_ids` filter, used for WPML and Polylang.
+
 = 1.6.2 =
 * New: Added `wpml-config.xml` for WPML compatibility (locks Rule Sets as non-translatable, copies classic menu visibility rules during WPML Menu Sync, and registers the `[visigate]` shortcode).
 * Fix: The View As page picker lists each active WPML language's home page and all published translations with language names, opening each page at its translated URL.
@@ -317,6 +322,9 @@ Pro conditions moved to the separate Visigate Pro add-on; unknown conditions now
 Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.3 =
+WPML: Categories / tags and Specific Page or Post rules now work on translated pages and posts.
 
 = 1.6.2 =
 Select translated WPML pages directly from the View As page picker.
