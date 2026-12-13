@@ -4,7 +4,7 @@ Tags: conditional content, visibility, elementor, block editor, user role
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,13 @@ Yes. Visigate Pro is a separate plugin sold outside WordPress.org. This plugin d
 
 == Changelog ==
 
+= 1.6.5 =
+* Fix: the Visigate visibility options on Appearance → Menus stayed in English even when a translation of Visigate was installed.
+* New: a translation template is included in `languages/visigate.pot`, and every message that contains a name or number now tells translators what it stands for.
+
+= 1.6.4 =
+* Changed: the plugin is now called "Visigate – Conditional Content by User Role". Features and settings are unchanged.
+
 = 1.6.3 =
 * Fix: WPML: Categories / tags rules now match translated posts. A rule saved with one language's terms matches the translations of those terms, so translated posts no longer hide the content.
 * Fix: WPML: Specific Page or Post rules match the translations of the selected pages and posts.
@@ -322,6 +329,12 @@ Pro conditions moved to the separate Visigate Pro add-on; unknown conditions now
 Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.5 =
+Menu visibility options can now be translated, and a translation template is included.
+
+= 1.6.4 =
+New plugin name only. No functional changes.
 
 = 1.6.3 =
 WPML: Categories / tags and Specific Page or Post rules now work on translated pages and posts.

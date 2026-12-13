@@ -41,10 +41,8 @@ class Visigate_Menus {
 		if ( ! current_user_can( visigate_capability() ) ) {
 			echo '<div class="visigate-menu-fields description description-wide" style="margin:8px 0;padding:8px 10px;background:#f6f7f7;border-left:3px solid #2271b1"><p style="margin:0">' . esc_html(
 				( $current || $rules )
-					/* translators: %s: plugin name. */
-					? sprintf( __( '%s: this item has visibility rules managed by your administrator.', 'visigate' ), $brand )
-					/* translators: %s: plugin name. */
-					: sprintf( __( '%s: visibility rules are managed by your administrator.', 'visigate' ), $brand )
+					? sprintf( /* translators: %s: plugin name. */ __( '%s: this item has visibility rules managed by your administrator.', 'visigate' ), $brand )
+					: sprintf( /* translators: %s: plugin name. */ __( '%s: visibility rules are managed by your administrator.', 'visigate' ), $brand )
 			) . '</p></div>';
 			return;
 		}

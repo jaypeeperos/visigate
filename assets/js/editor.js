@@ -60,8 +60,7 @@
 	function coreHiddenText( state ) {
 		return state.all
 			? __( 'Hidden for everyone by the WordPress "Hide" setting.', 'visigate' )
-			/* translators: %s: comma-separated list of devices, e.g. "mobile, tablet" */
-			: wp.i18n.sprintf( __( 'Hidden by WordPress on %s.', 'visigate' ), state.viewports.map( viewportLabel ).join( ', ' ) );
+			: wp.i18n.sprintf( /* translators: %s: comma-separated list of devices, e.g. "mobile, tablet" */ __( 'Hidden by WordPress on %s.', 'visigate' ), state.viewports.map( viewportLabel ).join( ', ' ) );
 	}
 
 	/** Metadata with WordPress block visibility removed (undefined when nothing else is left). */

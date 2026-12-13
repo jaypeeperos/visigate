@@ -306,8 +306,7 @@ class Visigate_Ruleset {
 				}
 				$rows[] = array(
 					'id'    => (int) $post->ID,
-					/* translators: 1: post title, 2: post type, ID and optional language. */
-					'label' => sprintf( __( '%1$s (%2$s)', 'visigate' ), $title, $meta ),
+					'label' => sprintf( /* translators: 1: post title, 2: post type, ID and optional language. */ __( '%1$s (%2$s)', 'visigate' ), $title, $meta ),
 				);
 			}
 		}

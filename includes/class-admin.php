@@ -398,7 +398,8 @@ class Visigate_Admin {
 		if ( 'nav-menus.php' === $hook && current_user_can( visigate_capability() ) ) {
 			self::enqueue_builder();
 			wp_enqueue_style( 'visigate-menus', VISIGATE_URL . 'assets/css/menus.css', array( 'visigate-builder' ), self::asset_version( 'assets/css/menus.css' ) );
-			wp_enqueue_script( 'visigate-menus', VISIGATE_URL . 'assets/js/menus.js', array( 'visigate-builder' ), self::asset_version( 'assets/js/menus.js' ), true );
+			wp_enqueue_script( 'visigate-menus', VISIGATE_URL . 'assets/js/menus.js', array( 'visigate-builder', 'wp-i18n' ), self::asset_version( 'assets/js/menus.js' ), true );
+			wp_set_script_translations( 'visigate-menus', 'visigate' );
 			return;
 		}
 		$screen = get_current_screen();

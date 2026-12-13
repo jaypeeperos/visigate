@@ -181,10 +181,8 @@ class Visigate_Admin_Rules {
 		$done = isset( $_GET['vg_done'] ) ? sanitize_key( wp_unslash( $_GET['vg_done'] ) ) : '';
 		if ( 'hidden' === $done || 'shown' === $done ) {
 			$msg = 'hidden' === $done
-				/* translators: %d: number of rule sets. */
-				? _n( 'Always hide turned on for %d rule set. Its conditions are kept.', 'Always hide turned on for %d rule sets. Their conditions are kept.', max( 1, $n( 'vg_n' ) ), 'visigate' )
-				/* translators: %d: number of rule sets. */
-				: _n( 'Always hide turned off for %d rule set. Its conditions apply again.', 'Always hide turned off for %d rule sets. Their conditions apply again.', max( 1, $n( 'vg_n' ) ), 'visigate' );
+				? /* translators: %d: number of rule sets. */ _n( 'Always hide turned on for %d rule set. Its conditions are kept.', 'Always hide turned on for %d rule sets. Their conditions are kept.', max( 1, $n( 'vg_n' ) ), 'visigate' )
+				: /* translators: %d: number of rule sets. */ _n( 'Always hide turned off for %d rule set. Its conditions apply again.', 'Always hide turned off for %d rule sets. Their conditions apply again.', max( 1, $n( 'vg_n' ) ), 'visigate' );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( $msg, max( 1, $n( 'vg_n' ) ) ) ) . '</p></div>';
 		}
 		if ( 'none' === $done ) {
@@ -324,7 +322,7 @@ class Visigate_Admin_Rules {
 								$dup    = wp_nonce_url( add_query_arg( array( 'action' => 'visigate_duplicate_set', 'post' => $p->ID ), admin_url( 'admin-post.php' ) ), 'visigate_duplicate_set_' . $p->ID );
 								?>
 								<div class="vg-row vg-grid-rules<?php echo $hidden ? ' is-hidden' : ''; ?>">
-									<input type="checkbox" name="ids[]" value="<?php echo (int) $p->ID; ?>" aria-label="<?php /* translators: %s: rule set title */ echo esc_attr( sprintf( __( 'Select %s', 'visigate' ), $title ) ); ?>">
+									<input type="checkbox" name="ids[]" value="<?php echo (int) $p->ID; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: rule set title */ __( 'Select %s', 'visigate' ), $title ) ); ?>">
 									<div class="vg-row-name">
 										<span class="<?php echo esc_attr( Visigate_Admin_UI::mark_class( $r['sum']['state'], $r['stat'][0] ) ); ?>" aria-hidden="true"></span>
 										<div>
@@ -358,7 +356,7 @@ class Visigate_Admin_Rules {
 									</div>
 									<span>
 										<?php if ( $r['uses'] ) : ?>
-											<a href="<?php echo esc_url( Visigate_Usage::usage_url( $p->ID ) ); ?>"><?php /* translators: %d: number of places */ echo esc_html( sprintf( _n( '%d place', '%d places', $r['uses'], 'visigate' ), $r['uses'] ) ); ?></a>
+											<a href="<?php echo esc_url( Visigate_Usage::usage_url( $p->ID ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of places. */ _n( '%d place', '%d places', $r['uses'], 'visigate' ), $r['uses'] ) ); ?></a>
 										<?php else : ?>
 											<span class="vg-muted"><?php esc_html_e( 'Not used', 'visigate' ); ?></span>
 										<?php endif; ?>
@@ -366,7 +364,7 @@ class Visigate_Admin_Rules {
 									<span>
 										<a class="vg-switch-link<?php echo $hidden ? ' is-on' : ''; ?>" role="switch" aria-checked="<?php echo $hidden ? 'true' : 'false'; ?>" href="<?php echo esc_url( self::toggle_url( $p->ID, ! $hidden ) ); ?>" aria-label="<?php /* translators: %s: rule set title */ echo esc_attr( sprintf( __( 'Always hide %s', 'visigate' ), $title ) ); ?>"><span class="vg-switch-track" aria-hidden="true"></span></a>
 									</span>
-									<span class="vg-muted"><?php /* translators: %s: time, such as "2 days" */ echo esc_html( sprintf( __( '%s ago', 'visigate' ), human_time_diff( (int) get_post_modified_time( 'U', true, $p ), time() ) ) ); ?></span>
+									<span class="vg-muted"><?php echo esc_html( sprintf( /* translators: %s: time, such as "2 days" */ __( '%s ago', 'visigate' ), human_time_diff( (int) get_post_modified_time( 'U', true, $p ), time() ) ) ); ?></span>
 								</div>
 							<?php endforeach; ?>
 						</div>
@@ -475,8 +473,7 @@ class Visigate_Admin_Rules {
 				<?php
 				echo esc_html(
 					$days > 0
-						/* translators: %d: number of days */
-						? sprintf( _n( 'Items in the Trash are deleted for good automatically after %d day. Restored items come back as drafts.', 'Items in the Trash are deleted for good automatically after %d days. Restored items come back as drafts.', $days, 'visigate' ), $days )
+						? sprintf( /* translators: %d: number of days */ _n( 'Items in the Trash are deleted for good automatically after %d day. Restored items come back as drafts.', 'Items in the Trash are deleted for good automatically after %d days. Restored items come back as drafts.', $days, 'visigate' ), $days )
 						: __( 'Restored items come back as drafts.', 'visigate' )
 				);
 				?>
@@ -517,7 +514,7 @@ class Visigate_Admin_Rules {
 					$restore = wp_nonce_url( admin_url( 'post.php?post=' . $p->ID . '&action=untrash' ), 'untrash-post_' . $p->ID );
 					?>
 					<div class="vg-row vg-grid-trash">
-						<input type="checkbox" name="ids[]" value="<?php echo (int) $p->ID; ?>" aria-label="<?php /* translators: %s: title */ echo esc_attr( sprintf( __( 'Select %s', 'visigate' ), $title ) ); ?>">
+						<input type="checkbox" name="ids[]" value="<?php echo (int) $p->ID; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: rule set title */ __( 'Select %s', 'visigate' ), $title ) ); ?>">
 						<div class="vg-row-name">
 							<span class="vg-mark is-off" aria-hidden="true"></span>
 							<div>
@@ -532,7 +529,7 @@ class Visigate_Admin_Rules {
 								</span>
 							</div>
 						</div>
-						<span class="vg-muted"><?php echo esc_html( $when ? sprintf( /* translators: %s: time */ __( '%s ago', 'visigate' ), human_time_diff( $when, time() ) ) : '—' ); ?></span>
+						<span class="vg-muted"><?php echo esc_html( $when ? sprintf( /* translators: %s: time, such as "2 days" */ __( '%s ago', 'visigate' ), human_time_diff( $when, time() ) ) : '—' ); ?></span>
 						<span class="vg-muted">
 							<?php
 							if ( $days > 0 && $when ) {

@@ -226,13 +226,13 @@
 		var many = rules.groups.length > 1;
 
 		rules.groups.forEach( function ( g, gi ) {
-			var where = many ? sp( __( 'Group %d: ', 'visigate' ), gi + 1 ) : '';
+			var where = many ? sp( /* translators: %d: condition group number */ __( 'Group %d: ', 'visigate' ), gi + 1 ) : '';
 			var conds = ( g.conditions || [] ).filter( function ( c, ci ) {
 				if ( c && c.type && ! TYPES[ c.type ] ) {
-					out.push( { level: 'warning', text: where + sp( __( '"%s" needs an add-on that is not active, so it counts as not met.', 'visigate' ), c.type ) } );
+					out.push( { level: 'warning', text: where + sp( /* translators: %s: condition type */ __( '"%s" needs an add-on that is not active, so it counts as not met.', 'visigate' ), c.type ) } );
 				}
 				if ( ! isComplete( c ) ) {
-					out.push( { level: 'warning', text: where + sp( __( '"%s" is incomplete and is ignored until you fill it in.', 'visigate' ), label( c.type ) ) } );
+					out.push( { level: 'warning', text: where + sp( /* translators: %s: condition name */ __( '"%s" is incomplete and is ignored until you fill it in.', 'visigate' ), label( c.type ) ) } );
 					return false;
 				}
 				return true;
@@ -261,7 +261,7 @@
 				ACCOUNT_TYPES.forEach( function ( t ) {
 					( by[ t ] || [] ).forEach( function ( c ) {
 						if ( [ 'is_any', 'has', 'older', 'newer', 'equals', 'contains', 'exists', 'is_true', 'gte' ].indexOf( c.op ) > -1 ) {
-							never.push( sp( __( 'logged-out visitors have no account, so "%s" cannot match', 'visigate' ), label( t ) ) );
+							never.push( sp( /* translators: %s: condition name */ __( 'logged-out visitors have no account, so "%s" cannot match', 'visigate' ), label( t ) ) );
 						}
 					} );
 				} );
@@ -299,7 +299,7 @@
 					disjoint = ! common.length;
 				}
 				if ( excluded || disjoint ) {
-					never.push( sp( __( 'its "%s" conditions exclude each other', 'visigate' ), s.label ) );
+					never.push( sp( /* translators: %s: condition name */ __( 'its "%s" conditions exclude each other', 'visigate' ), s.label ) );
 				}
 			} );
 			// Number ranges that cannot both be true ("at least 100" AND "at most 50").
@@ -325,7 +325,7 @@
 					}
 				} );
 				if ( lo > hi ) {
-					never.push( sp( __( 'its "%s" limits cannot both be met', 'visigate' ), s.label ) );
+					never.push( sp( /* translators: %s: condition name */ __( 'its "%s" limits cannot both be met', 'visigate' ), s.label ) );
 				}
 			} );
 			// Ranges that are empty or over.
@@ -343,10 +343,8 @@
 						out.push( {
 							level: 'warning',
 							text: where + ( c.op === 'within'
-								/* translators: %s: end date */
-								? sp( __( 'the date range ended on %s, so this group can no longer match.', 'visigate' ), to.replace( 'T', ' ' ) )
-								/* translators: %s: end date */
-								: sp( __( 'the date range ended on %s, so "is outside" is now always true.', 'visigate' ), to.replace( 'T', ' ' ) ) ),
+								? sp( /* translators: %s: end date */ __( 'the date range ended on %s, so this group can no longer match.', 'visigate' ), to.replace( 'T', ' ' ) )
+								: sp( /* translators: %s: end date */ __( 'the date range ended on %s, so "is outside" is now always true.', 'visigate' ), to.replace( 'T', ' ' ) ) ),
 						} );
 					}
 				}

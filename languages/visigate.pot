@@ -1,0 +1,2800 @@
+# Copyright (C) 2026 Jaypee Peros
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-13T12:58:22+01:00\n"
+"Project-Id-Version: Visigate – Conditional Content by User Role 1.6.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/visigate\n"
+"X-Domain: visigate\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: visigate.php:3
+msgid "Visigate – Conditional Content by User Role"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: visigate.php:4
+msgid "https://persjay.com/plugins/visigate/"
+msgstr ""
+
+#. Description of the plugin
+#: visigate.php:5
+msgid "Show or hide any block, Elementor element or menu item by user, role, login status, device, URL parameter, cookie, referrer, page type, category, tag, or time. Visual rule builder, server-side evaluation, zero front-end JavaScript."
+msgstr ""
+
+#. Author of the plugin
+#: visigate.php:9
+msgid "Jaypee Peros"
+msgstr ""
+
+#. Author URI of the plugin
+#: visigate.php:10
+msgid "https://persjay.com/"
+msgstr ""
+
+#: includes/class-admin-rules.php:33
+#: includes/class-admin-rules.php:34
+#: includes/class-admin-rules.php:249
+#: includes/class-ruleset.php:29
+#: includes/class-ruleset.php:35
+msgid "Rule Sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:113
+#: includes/class-admin-rules.php:126
+#: includes/class-admin-rules.php:421
+#: includes/class-cache-check.php:257
+#: includes/class-usage.php:310
+#: includes/class-view-as.php:271
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-rules.php:171
+#, php-format
+msgid "%d rule set moved to the Trash."
+msgid_plural "%d rule sets moved to the Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:171
+msgid "Undo"
+msgstr ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-rules.php:175
+#, php-format
+msgid "%d rule set restored from the Trash."
+msgid_plural "%d rule sets restored from the Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-rules.php:179
+#, php-format
+msgid "%d rule set permanently deleted."
+msgid_plural "%d rule sets permanently deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-rules.php:184
+#, php-format
+msgid "Always hide turned on for %d rule set. Its conditions are kept."
+msgid_plural "Always hide turned on for %d rule sets. Their conditions are kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-rules.php:185
+#, php-format
+msgid "Always hide turned off for %d rule set. Its conditions apply again."
+msgid_plural "Always hide turned off for %d rule sets. Their conditions apply again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:189
+msgid "Choose a bulk action and at least one rule set."
+msgstr ""
+
+#: includes/class-admin-rules.php:237
+msgid "All"
+msgstr ""
+
+#: includes/class-admin-rules.php:238
+#: includes/class-admin-ui.php:332
+#: includes/class-admin.php:253
+msgid "Active"
+msgstr ""
+
+#: includes/class-admin-rules.php:239
+#: includes/class-admin-ui.php:324
+#: includes/class-admin-ui.php:453
+#: assets/js/menus.js:26
+msgid "Always hidden"
+msgstr ""
+
+#: includes/class-admin-rules.php:240
+#: includes/class-admin-ui.php:330
+msgid "Unused"
+msgstr ""
+
+#: includes/class-admin-rules.php:241
+#: includes/class-admin-ui.php:327
+msgid "Not published"
+msgstr ""
+
+#: includes/class-admin-rules.php:242
+#: includes/class-admin-rules.php:347
+msgid "Trash"
+msgstr ""
+
+#: includes/class-admin-rules.php:254
+#: includes/class-admin-ui.php:479
+#: includes/class-usage.php:383
+msgid "All rule sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:256
+msgid "Filter by status"
+msgstr ""
+
+#: includes/class-admin-rules.php:273
+#: includes/class-admin-rules.php:274
+msgid "Search rule sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:275
+#: includes/class-admin-ui.php:480
+#: includes/class-usage.php:492
+msgid "New rule set"
+msgstr ""
+
+#. translators: %d: number of places
+#: includes/class-admin-rules.php:287
+#, php-format
+msgid "Still used in %d place: that content is hidden until you restore this rule set."
+msgid_plural "Still used in %d places: that content is hidden until you restore this rule set."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:300
+#: includes/class-admin-ui.php:485
+msgid "No rule sets yet. A rule set is a reusable rule, such as “logged-in customers on mobile”, that you can apply to any block, Elementor element or menu item."
+msgstr ""
+
+#: includes/class-admin-rules.php:301
+#: includes/class-admin-ui.php:486
+msgid "Create your first rule set"
+msgstr ""
+
+#: includes/class-admin-rules.php:303
+msgid "No rule sets match this filter."
+msgstr ""
+
+#: includes/class-admin-rules.php:304
+msgid "Show all rule sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:310
+msgid "Select all rule sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:311
+#: includes/class-admin-ui.php:491
+#: includes/class-cache-check.php:488
+#: includes/integrations/elementor.php:142
+msgid "Rule set"
+msgstr ""
+
+#: includes/class-admin-rules.php:312
+#: includes/class-admin-ui.php:491
+msgid "Conditions"
+msgstr ""
+
+#: includes/class-admin-rules.php:313
+#: includes/class-admin-ui.php:491
+#: includes/class-ruleset.php:196
+msgid "Used in"
+msgstr ""
+
+#: includes/class-admin-rules.php:314
+#: assets/js/builder.js:649
+msgid "Always hide"
+msgstr ""
+
+#: includes/class-admin-rules.php:315
+msgid "Modified"
+msgstr ""
+
+#: includes/class-admin-rules.php:320
+#: includes/class-admin-rules.php:511
+#: includes/class-cache-check.php:498
+#: includes/class-inspector.php:244
+#: includes/class-ruleset.php:292
+#: includes/class-usage.php:213
+#: includes/class-view-as.php:474
+msgid "(no title)"
+msgstr ""
+
+#. translators: %s: rule set title
+#: includes/class-admin-rules.php:325
+#: includes/class-admin-rules.php:517
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/class-admin-rules.php:340
+msgid "Edit"
+msgstr ""
+
+#: includes/class-admin-rules.php:342
+#: includes/class-ruleset.php:146
+msgid "Duplicate"
+msgstr ""
+
+#: includes/class-admin-rules.php:344
+#: includes/class-admin-ui.php:159
+#: includes/class-cache-check.php:491
+#: includes/class-ruleset.php:136
+msgid "Where used"
+msgstr ""
+
+#: includes/class-admin-rules.php:347
+msgid "This rule set is in use. Content that uses it will be hidden from everyone while it is in the Trash. Move it to the Trash anyway?"
+msgstr ""
+
+#. translators: %d: number of places.
+#: includes/class-admin-rules.php:359
+#: includes/class-admin-ui.php:513
+#: includes/class-usage.php:423
+#: includes/class-usage.php:591
+#, php-format
+msgid "%d place"
+msgid_plural "%d places"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:361
+#: includes/class-admin-ui.php:515
+#: includes/class-usage.php:588
+msgid "Not used"
+msgstr ""
+
+#. translators: %s: rule set title
+#: includes/class-admin-rules.php:365
+#, php-format
+msgid "Always hide %s"
+msgstr ""
+
+#. translators: %s: time, such as "2 days"
+#: includes/class-admin-rules.php:367
+#: includes/class-admin-rules.php:532
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-admin-rules.php:372
+#: includes/class-admin-rules.php:548
+msgid "Bulk action"
+msgstr ""
+
+#: includes/class-admin-rules.php:374
+#: includes/class-admin-rules.php:550
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/class-admin-rules.php:375
+msgid "Turn Always hide on"
+msgstr ""
+
+#: includes/class-admin-rules.php:376
+msgid "Turn Always hide off"
+msgstr ""
+
+#: includes/class-admin-rules.php:377
+msgid "Move to Trash"
+msgstr ""
+
+#: includes/class-admin-rules.php:382
+#: includes/class-admin-rules.php:554
+msgid "Apply"
+msgstr ""
+
+#. translators: 1: shown count, 2: total count
+#: includes/class-admin-rules.php:386
+#, php-format
+msgid "Showing %1$d of %2$d rule sets"
+msgstr ""
+
+#: includes/class-admin-rules.php:390
+msgid "Pages"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-admin-rules.php:476
+#, php-format
+msgid "Items in the Trash are deleted for good automatically after %d day. Restored items come back as drafts."
+msgid_plural "Items in the Trash are deleted for good automatically after %d days. Restored items come back as drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: includes/class-admin-rules.php:477
+msgid "Restored items come back as drafts."
+msgstr ""
+
+#. translators: %d: number of items
+#: includes/class-admin-rules.php:487
+#, php-format
+msgid "Delete %d item for good? This cannot be undone."
+msgid_plural "Delete all %d items for good? This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items
+#: includes/class-admin-rules.php:487
+msgid "Empty Trash"
+msgstr ""
+
+#: includes/class-admin-rules.php:492
+msgid "The Trash is empty."
+msgstr ""
+
+#: includes/class-admin-rules.php:504
+msgid "Select all"
+msgstr ""
+
+#: includes/class-admin-rules.php:505
+msgid "Name"
+msgstr ""
+
+#: includes/class-admin-rules.php:506
+msgid "Trashed"
+msgstr ""
+
+#: includes/class-admin-rules.php:507
+msgid "Deleted for good"
+msgstr ""
+
+#: includes/class-admin-rules.php:526
+#: includes/class-admin-rules.php:551
+msgid "Restore"
+msgstr ""
+
+#: includes/class-admin-rules.php:528
+msgid "Delete this item for good? This cannot be undone."
+msgstr ""
+
+#: includes/class-admin-rules.php:528
+#: includes/class-admin-rules.php:552
+msgid "Delete permanently"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-admin-rules.php:538
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:538
+msgid "at the next clean-up"
+msgstr ""
+
+#: includes/class-admin-rules.php:554
+msgid "Delete the selected items for good? This cannot be undone."
+msgstr ""
+
+#. translators: %d: number of items
+#: includes/class-admin-rules.php:555
+#, php-format
+msgid "%d item in the Trash"
+msgid_plural "%d items in the Trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-rules.php:572
+msgid "Start from a template"
+msgstr ""
+
+#: includes/class-admin-rules.php:572
+#: includes/class-admin-ui.php:237
+#: includes/class-admin.php:185
+#: includes/class-admin.php:194
+#: includes/class-admin.php:205
+#: includes/class-admin.php:219
+#: includes/class-admin.php:282
+#: includes/class-view-as.php:578
+#: assets/js/builder.js:42
+#: assets/js/builder.js:86
+msgid "Pro"
+msgstr ""
+
+#: includes/class-admin-rules.php:573
+msgid "Business hours, new members, mobile visitors, returning customers and more, ready to edit."
+msgstr ""
+
+#: includes/class-admin-rules.php:576
+#: includes/class-admin.php:203
+msgid "Browse templates"
+msgstr ""
+
+#: includes/class-admin-rules.php:578
+#: includes/class-admin-ui.php:557
+#: includes/class-admin.php:284
+msgid "See Pro plans"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-admin-ui.php:44
+#, php-format
+msgid "%s Overview"
+msgstr ""
+
+#: includes/class-admin-ui.php:45
+#: includes/class-admin-ui.php:157
+msgid "Overview"
+msgstr ""
+
+#: includes/class-admin-ui.php:121
+msgid "Group"
+msgstr ""
+
+#: includes/class-admin-ui.php:121
+msgid "all must match"
+msgstr ""
+
+#: includes/class-admin-ui.php:128
+#: includes/class-inspector.php:601
+msgid "Shown"
+msgstr ""
+
+#: includes/class-admin-ui.php:129
+#: includes/class-inspector.php:605
+msgid "Hidden"
+msgstr ""
+
+#. translators: %d: number of items shown on the page
+#: includes/class-admin-ui.php:131
+#, php-format
+msgid "%d shown"
+msgstr ""
+
+#. translators: %d: number of items hidden on the page
+#: includes/class-admin-ui.php:133
+#, php-format
+msgid "%d hidden"
+msgstr ""
+
+#: includes/class-admin-ui.php:134
+msgid "No content on this page uses a Visigate rule."
+msgstr ""
+
+#: includes/class-admin-ui.php:135
+msgid "Could not read the rule checks for this page. Open the page to see the inspector there."
+msgstr ""
+
+#: includes/class-admin-ui.php:136
+msgid "Always hide is on"
+msgstr ""
+
+#: includes/class-admin-ui.php:137
+msgid "or"
+msgstr ""
+
+#: includes/class-admin-ui.php:158
+msgid "Rule sets"
+msgstr ""
+
+#: includes/class-admin-ui.php:160
+#: includes/class-inspector.php:587
+msgid "Cache check"
+msgstr ""
+
+#: includes/class-admin-ui.php:163
+#: includes/class-admin.php:133
+#: includes/class-view-as.php:335
+msgid "View as"
+msgstr ""
+
+#. translators: %s: link to Settings
+#: includes/class-admin-ui.php:179
+#: includes/class-admin.php:43
+#: includes/class-cache-check.php:429
+#: includes/class-cache-check.php:539
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin-ui.php:205
+msgid "Decide who sees which content. Rules run on the server, so hidden content never reaches the page source."
+msgstr ""
+
+#: includes/class-admin-ui.php:206
+msgid "Build a rule once and reuse it everywhere. Edit it here and every block, element and menu item using it updates."
+msgstr ""
+
+#: includes/class-admin-ui.php:207
+msgid "Every block, Elementor element, menu item and shortcode that uses a rule set, and the rule behind it."
+msgstr ""
+
+#: includes/class-admin-ui.php:208
+msgid "Checks whether a page cache could show one visitor the content meant for another."
+msgstr ""
+
+#: includes/class-admin-ui.php:209
+msgid "Preview the site as another visitor to check what they see. You stay logged in."
+msgstr ""
+
+#: includes/class-admin-ui.php:210
+msgid "Site-wide options for previews, cache safety and developers."
+msgstr ""
+
+#: includes/class-admin-ui.php:240
+msgid "by Persjay Apps"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-admin-ui.php:243
+#, php-format
+msgid "%s sections"
+msgstr ""
+
+#: includes/class-admin-ui.php:273
+msgid "a Persjay Apps plugin"
+msgstr ""
+
+#: includes/class-admin-ui.php:300
+msgid "Always hidden. Its conditions are kept and come back when you turn Always hide off."
+msgstr ""
+
+#: includes/class-admin-ui.php:303
+msgid "No conditions yet, so everyone sees this content."
+msgstr ""
+
+#: includes/class-admin-ui.php:307
+msgid "Show when this condition matches."
+msgstr ""
+
+#: includes/class-admin-ui.php:307
+msgid "Hide when this condition matches."
+msgstr ""
+
+#. translators: %d: number of conditions
+#: includes/class-admin-ui.php:309
+#, php-format
+msgid "Show when all %d conditions match."
+msgstr ""
+
+#. translators: %d: number of conditions
+#: includes/class-admin-ui.php:309
+#, php-format
+msgid "Hide when all %d conditions match."
+msgstr ""
+
+#. translators: %d: number of condition groups
+#: includes/class-admin-ui.php:312
+#, php-format
+msgid "Show when any of %d groups matches."
+msgstr ""
+
+#. translators: %d: number of condition groups
+#: includes/class-admin-ui.php:312
+#, php-format
+msgid "Hide when any of %d groups matches."
+msgstr ""
+
+#. translators: %d: count.
+#: includes/class-admin-ui.php:367
+#: includes/class-usage.php:266
+#, php-format
+msgid "%d block"
+msgid_plural "%d blocks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: includes/class-admin-ui.php:369
+#: includes/class-usage.php:272
+#, php-format
+msgid "%d Elementor element"
+msgid_plural "%d Elementor elements"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: includes/class-admin-ui.php:371
+#: includes/class-usage.php:275
+#, php-format
+msgid "%d menu item"
+msgid_plural "%d menu items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: includes/class-admin-ui.php:373
+#: includes/class-usage.php:269
+#, php-format
+msgid "%d shortcode"
+msgid_plural "%d shortcodes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: plugin name
+#: includes/class-admin-ui.php:443
+#, php-format
+msgid "%s overview"
+msgstr ""
+
+#: includes/class-admin-ui.php:448
+msgid "Shown by rules"
+msgstr ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-ui.php:449
+#: includes/class-admin-ui.php:454
+#: includes/class-usage.php:566
+#, php-format
+msgid "%d rule set"
+msgid_plural "%d rule sets"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-ui.php:450
+msgid "published and checking visitors"
+msgstr ""
+
+#. translators: %d: number of rule sets.
+#: includes/class-admin-ui.php:455
+msgid "paused, conditions kept"
+msgstr ""
+
+#: includes/class-admin-ui.php:458
+msgid "Places using rule sets"
+msgstr ""
+
+#: includes/class-admin-ui.php:460
+msgid "Not used anywhere yet"
+msgstr ""
+
+#: includes/class-admin-ui.php:463
+#: includes/class-admin.php:123
+msgid "Cache safety"
+msgstr ""
+
+#. translators: %d: number of warnings
+#: includes/class-admin-ui.php:465
+#, php-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-ui.php:466
+msgid "Review the cache check"
+msgstr ""
+
+#: includes/class-admin-ui.php:468
+msgid "No problems found"
+msgstr ""
+
+#: includes/class-admin-ui.php:469
+#: includes/class-admin-ui.php:549
+msgid "Open the cache check"
+msgstr ""
+
+#: includes/class-admin-ui.php:477
+msgid "Recently edited rule sets"
+msgstr ""
+
+#: includes/class-admin-ui.php:491
+#: includes/class-cache-check.php:587
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin-ui.php:528
+msgid "Preview the site as"
+msgstr ""
+
+#: includes/class-admin-ui.php:529
+msgid "Opens your home page as another visitor. You stay logged in."
+msgstr ""
+
+#: includes/class-admin-ui.php:532
+#: includes/class-view-as.php:188
+#: includes/class-view-as.php:355
+#: includes/class-view-as.php:533
+msgid "Logged-out visitor"
+msgstr ""
+
+#: includes/class-admin-ui.php:538
+msgid "Mobile visitor"
+msgstr ""
+
+#: includes/class-admin-ui.php:541
+msgid "More options"
+msgstr ""
+
+#: includes/class-admin-ui.php:547
+msgid "A page cache may serve the wrong version"
+msgstr ""
+
+#: includes/class-admin-ui.php:555
+msgid "More conditions with Visigate Pro"
+msgstr ""
+
+#: includes/class-admin-ui.php:556
+msgid "Country, cookies, referrer, WooCommerce cart and purchases, fallback content for hidden blocks, and ready-made rule templates."
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-admin.php:42
+#: includes/class-admin.php:144
+#, php-format
+msgid "%s Settings"
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Automatically exclude a page from page caching when it uses user, device, time or visitor-specific Pro rules such as country or cart."
+msgstr ""
+
+#: includes/class-admin.php:125
+msgid "Role, login and purchase-history rules need no exclusion: logged-in users already bypass most page caches."
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "Admin preview"
+msgstr ""
+
+#: includes/class-admin.php:129
+msgid "Add an admin-bar toggle that reveals hidden content, outlined, so you can debug rules."
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Only you see the outlines. Visitors never do."
+msgstr ""
+
+#: includes/class-admin.php:134
+msgid "Add a “View as” menu to the admin bar to preview pages as a logged-out visitor, another role or another device, without logging out."
+msgstr ""
+
+#: includes/class-admin.php:135
+msgid "Also adds the rule inspector, which shows which conditions passed or failed for every rule on the page."
+msgstr ""
+
+#: includes/class-admin.php:139
+msgid "Administrators only"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "Administrators and Editors"
+msgstr ""
+
+#: includes/class-admin.php:151
+msgid "General"
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "Run a cache check"
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "see which caches are active on this site and which pages they could get wrong."
+msgstr ""
+
+#: includes/class-admin.php:170
+msgid "Who can manage rules"
+msgstr ""
+
+#: includes/class-admin.php:171
+msgid "Roles that can create rule sets, set visibility on content and use View as. Only administrators can change these settings."
+msgstr ""
+
+#: includes/class-admin.php:180
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:185
+msgid "Pro features"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "Fallback content for hidden blocks"
+msgstr ""
+
+#: includes/class-admin.php:189
+msgid "Show a pattern instead of a gap when content is hidden. Choose it in each rule set, in the Fallback content box."
+msgstr ""
+
+#: includes/class-admin.php:192
+msgid "Open rule sets"
+msgstr ""
+
+#: includes/class-admin.php:199
+msgid "Rule templates"
+msgstr ""
+
+#: includes/class-admin.php:200
+msgid "Start from ready-made rule sets such as business hours, new members or returning customers."
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "Import and export rule sets"
+msgstr ""
+
+#: includes/class-admin.php:211
+msgid "Move rule sets between sites as a file."
+msgstr ""
+
+#: includes/class-admin.php:215
+msgid "Export"
+msgstr ""
+
+#: includes/class-admin.php:216
+msgid "Import"
+msgstr ""
+
+#: includes/class-admin.php:226
+msgid "Plan features, white-label branding and other Pro options."
+msgstr ""
+
+#: includes/class-admin.php:228
+msgid "Open"
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Developer reference"
+msgstr ""
+
+#: includes/class-admin.php:235
+msgid "checks a rule set in PHP templates."
+msgstr ""
+
+#: includes/class-admin.php:236
+msgid "wraps any content in a rule set."
+msgstr ""
+
+#: includes/class-admin.php:238
+msgid "See all filters and hooks"
+msgstr ""
+
+#: includes/class-admin.php:247
+msgid "Licence"
+msgstr ""
+
+#. translators: %s: plan name
+#: includes/class-admin.php:249
+#, php-format
+msgid "%s plan"
+msgstr ""
+
+#. translators: %s: plan name
+#: includes/class-admin.php:249
+msgid "No active plan"
+msgstr ""
+
+#: includes/class-admin.php:251
+msgid "Trial"
+msgstr ""
+
+#: includes/class-admin.php:255
+msgid "Inactive"
+msgstr ""
+
+#. translators: %d: number of sites
+#: includes/class-admin.php:260
+#, php-format
+msgid "%d site in use · unlimited sites"
+msgid_plural "%d sites in use · unlimited sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: used, 2: allowed
+#: includes/class-admin.php:262
+#, php-format
+msgid "%1$d of %2$d sites in use"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-admin.php:267
+#, php-format
+msgid "Renews %s"
+msgstr ""
+
+#: includes/class-admin.php:269
+msgid "Lifetime licence"
+msgstr ""
+
+#: includes/class-admin.php:273
+msgid "Manage account"
+msgstr ""
+
+#: includes/class-admin.php:276
+msgid "Upgrade to Agency"
+msgstr ""
+
+#: includes/class-admin.php:276
+msgid "See plans"
+msgstr ""
+
+#: includes/class-admin.php:282
+msgid "Visigate Pro"
+msgstr ""
+
+#: includes/class-admin.php:283
+msgid "Country, cookies, referrer and WooCommerce conditions, fallback content for hidden blocks, rule templates, and import and export."
+msgstr ""
+
+#: includes/class-admin.php:290
+msgid "Multisite network"
+msgstr ""
+
+#: includes/class-admin.php:291
+msgid "Share rule sets across every site in a network. Included with the Agency plan, which covers unlimited sites."
+msgstr ""
+
+#: includes/class-admin.php:293
+msgid "Network settings"
+msgstr ""
+
+#: includes/class-admin.php:302
+msgid "Need a hand?"
+msgstr ""
+
+#: includes/class-admin.php:303
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-admin.php:304
+msgid "Other Persjay Apps plugins"
+msgstr ""
+
+#: includes/class-cache-check.php:35
+#: includes/class-cache-check.php:36
+#: includes/class-cache-check.php:386
+msgid "Cache Check"
+msgstr ""
+
+#: includes/class-cache-check.php:58
+msgid "Visigate also tells LiteSpeed directly through its API."
+msgstr ""
+
+#: includes/class-cache-check.php:64
+msgid "In \"Expert\" (mod_rewrite) mode, cached files are served before WordPress runs; pages already cached before a rule was added keep being served until the cache is cleared."
+msgstr ""
+
+#: includes/class-cache-check.php:79
+msgid "Breeze honors the signal, but Cloudways' Varnish server cache only reads headers. Exclude affected URLs in Breeze → Varnish if needed."
+msgstr ""
+
+#: includes/class-cache-check.php:82
+msgid "SiteGround's Dynamic Cache runs on the server. Exclude affected URLs under Speed Optimizer → Caching if a page shows the wrong content."
+msgstr ""
+
+#: includes/class-cache-check.php:88
+msgid "WP Engine caches pages for logged-out visitors at the server. Ask support to exclude affected URLs, or use URLs that differ per audience."
+msgstr ""
+
+#: includes/class-cache-check.php:91
+msgid "Kinsta caches at the server. Add cache exclusions under MyKinsta → Tools → Site cache if a page shows the wrong content."
+msgstr ""
+
+#: includes/class-cache-check.php:106
+msgid "With Automatic Platform Optimization (APO) or \"Cache Everything\", Cloudflare serves cached pages from its edge. It respects no-cache headers but not the DONOTCACHEPAGE signal."
+msgstr ""
+
+#: includes/class-cache-check.php:263
+msgid "Only pages on this site can be tested."
+msgstr ""
+
+#: includes/class-cache-check.php:337
+msgid "Automatic cache exclusion is off, so page caches may store pages whose rules change from visitor to visitor."
+msgstr ""
+
+#. translators: %s: cache name, such as Cloudflare.
+#: includes/class-cache-check.php:342
+#, php-format
+msgid "%s only reads response headers, so it can still store pages that use visitor-specific rules."
+msgstr ""
+
+#: includes/class-cache-check.php:380
+msgid "Honors the signal"
+msgstr ""
+
+#: includes/class-cache-check.php:381
+msgid "Headers only"
+msgstr ""
+
+#: includes/class-cache-check.php:382
+msgid "Unknown"
+msgstr ""
+
+#. translators: %d: number of problems
+#: includes/class-cache-check.php:393
+#, php-format
+msgid "%d thing can make a cache show the wrong version of a page"
+msgid_plural "%d things can make a cache show the wrong version of a page"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-cache-check.php:398
+#: includes/class-cache-check.php:415
+msgid "Run the header test"
+msgstr ""
+
+#: includes/class-cache-check.php:404
+msgid "No cache problems found"
+msgstr ""
+
+#: includes/class-cache-check.php:409
+msgid "Pages with visitor-specific rules tell your caches not to store them, and every cache found here listens."
+msgstr ""
+
+#: includes/class-cache-check.php:410
+msgid "No published rule set or page uses visitor-specific conditions, so a cached page shows the same content anyone would see."
+msgstr ""
+
+#: includes/class-cache-check.php:422
+msgid "Caching on this site"
+msgstr ""
+
+#: includes/class-cache-check.php:426
+msgid "Automatic cache exclusion"
+msgstr ""
+
+#: includes/class-cache-check.php:427
+msgid "On. Pages that run visitor-specific rules tell caches not to store them."
+msgstr ""
+
+#: includes/class-cache-check.php:427
+msgid "Off. Turn it on in Settings unless you manage cache exclusions yourself."
+msgstr ""
+
+#: includes/class-cache-check.php:434
+msgid "Page caching in WordPress"
+msgstr ""
+
+#: includes/class-cache-check.php:435
+msgid "A page cache is enabled (WP_CACHE / advanced-cache.php)."
+msgstr ""
+
+#: includes/class-cache-check.php:435
+msgid "No WordPress page-cache drop-in found. Your host or a CDN may still cache pages; run the header test below to check."
+msgstr ""
+
+#: includes/class-cache-check.php:441
+msgid "Block theme"
+msgstr ""
+
+#: includes/class-cache-check.php:441
+msgid "Classic theme"
+msgstr ""
+
+#: includes/class-cache-check.php:446
+msgid "Rules run before any output, so Visigate can also send no-cache headers that server and CDN caches understand."
+msgstr ""
+
+#: includes/class-cache-check.php:447
+msgid "Rules usually run after headers are sent, so server and CDN caches (Varnish, Nginx, Cloudflare) do not receive a no-cache header. Plugin caches still honor the signal."
+msgstr ""
+
+#: includes/class-cache-check.php:457
+msgid "Cache plugins and hosts"
+msgstr ""
+
+#: includes/class-cache-check.php:458
+msgid "No known cache plugin or managed host was detected."
+msgstr ""
+
+#: includes/class-cache-check.php:478
+msgid "Rules a cached page can get wrong"
+msgstr ""
+
+#: includes/class-cache-check.php:480
+msgid "None found. No published rule set or page uses visitor-specific conditions."
+msgstr ""
+
+#: includes/class-cache-check.php:482
+msgid "These use conditions that differ between visitors of the same URL. With automatic exclusion on, the pages that run them are not cached by plugins that honor the signal. Check them with the header test if your host or CDN caches pages."
+msgstr ""
+
+#: includes/class-cache-check.php:504
+#: includes/class-usage.php:440
+#: includes/class-usage.php:564
+msgid "View"
+msgstr ""
+
+#: includes/class-cache-check.php:514
+msgid "Header test"
+msgstr ""
+
+#: includes/class-cache-check.php:516
+msgid "Loads a page twice as a logged-out visitor and shows the cache headers. A \"HIT\" on the second load means a cache served a stored copy. If that page uses visitor-specific rules, exclude it from that cache."
+msgstr ""
+
+#: includes/class-cache-check.php:520
+msgid "Page address to test"
+msgstr ""
+
+#: includes/class-cache-check.php:522
+msgid "Run test"
+msgstr ""
+
+#: includes/class-cache-check.php:536
+msgid "How to fix it"
+msgstr ""
+
+#. translators: %s: link to Settings
+#: includes/class-cache-check.php:539
+#, php-format
+msgid "Turn on Cache safety in %s."
+msgstr ""
+
+#. translators: %s: cache name
+#: includes/class-cache-check.php:543
+#, php-format
+msgid "In %s, exclude (bypass) the pages listed under “Rules a cached page can get wrong”."
+msgstr ""
+
+#: includes/class-cache-check.php:546
+msgid "Clear the cache once so stored copies are removed."
+msgstr ""
+
+#: includes/class-cache-check.php:547
+msgid "Run the header test on one of those pages to confirm."
+msgstr ""
+
+#: includes/class-cache-check.php:552
+msgid "Why caching matters"
+msgstr ""
+
+#: includes/class-cache-check.php:553
+msgid "Visibility rules run on the server for each visit. A page cache stores one copy of a page and serves it to many visitors, so rules that depend on the visitor can show the wrong content from a cached copy. Login and role rules are usually safe because page caches skip logged-in visitors."
+msgstr ""
+
+#: includes/class-cache-check.php:556
+msgid "Conditions that change per visitor"
+msgstr ""
+
+#: includes/class-cache-check.php:557
+msgid "Pages using these are the ones a cache can get wrong."
+msgstr ""
+
+#. translators: %d: 1 or 2.
+#: includes/class-cache-check.php:581
+#, php-format
+msgid "Load %d"
+msgstr ""
+
+#: includes/class-cache-check.php:597
+msgid "The second load came from a cache. If this page uses visitor-specific rules, every logged-out visitor sees the same copy: exclude the page from that cache (or turn on automatic exclusion and clear the cache)."
+msgstr ""
+
+#: includes/class-cache-check.php:599
+msgid "The second load was not served from a cache, so rules on this page are evaluated for every visitor."
+msgstr ""
+
+#: includes/class-cache-check.php:601
+msgid "The headers do not say whether a cache was used. Some hosts hide them; check your host's cache settings."
+msgstr ""
+
+#: includes/class-conditions.php:31
+msgid "User"
+msgstr ""
+
+#: includes/class-conditions.php:32
+#: includes/class-view-as.php:342
+#: includes/class-view-as.php:529
+msgid "Visitor"
+msgstr ""
+
+#: includes/class-conditions.php:33
+msgid "Page location"
+msgstr ""
+
+#: includes/class-conditions.php:34
+msgid "Time"
+msgstr ""
+
+#: includes/class-conditions.php:35
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/class-conditions.php:57
+msgid "Homepage (front page)"
+msgstr ""
+
+#: includes/class-conditions.php:58
+msgid "Posts page (blog index)"
+msgstr ""
+
+#: includes/class-conditions.php:59
+msgid "Any single post or page"
+msgstr ""
+
+#: includes/class-conditions.php:60
+msgid "Any archive"
+msgstr ""
+
+#: includes/class-conditions.php:61
+msgid "Category archive"
+msgstr ""
+
+#: includes/class-conditions.php:62
+msgid "Tag archive"
+msgstr ""
+
+#: includes/class-conditions.php:63
+msgid "Custom taxonomy archive"
+msgstr ""
+
+#: includes/class-conditions.php:64
+msgid "Post type archive"
+msgstr ""
+
+#: includes/class-conditions.php:65
+msgid "Author archive"
+msgstr ""
+
+#: includes/class-conditions.php:66
+msgid "Date archive"
+msgstr ""
+
+#: includes/class-conditions.php:67
+msgid "Search results"
+msgstr ""
+
+#: includes/class-conditions.php:68
+msgid "404 (not found) page"
+msgstr ""
+
+#: includes/class-conditions.php:69
+msgid "Attachment page"
+msgstr ""
+
+#: includes/class-conditions.php:70
+msgid "Privacy policy page"
+msgstr ""
+
+#: includes/class-conditions.php:73
+#: includes/class-view-as.php:194
+#: includes/class-view-as.php:374
+#: includes/class-view-as.php:556
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-conditions.php:74
+#: includes/class-view-as.php:194
+#: includes/class-view-as.php:375
+#: includes/class-view-as.php:557
+msgid "Tablet"
+msgstr ""
+
+#: includes/class-conditions.php:75
+#: includes/class-view-as.php:194
+#: includes/class-view-as.php:376
+#: includes/class-view-as.php:558
+msgid "Mobile"
+msgstr ""
+
+#: includes/class-conditions.php:78
+msgid "Monday"
+msgstr ""
+
+#: includes/class-conditions.php:79
+msgid "Tuesday"
+msgstr ""
+
+#: includes/class-conditions.php:80
+msgid "Wednesday"
+msgstr ""
+
+#: includes/class-conditions.php:81
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-conditions.php:82
+msgid "Friday"
+msgstr ""
+
+#: includes/class-conditions.php:83
+msgid "Saturday"
+msgstr ""
+
+#: includes/class-conditions.php:84
+msgid "Sunday"
+msgstr ""
+
+#: includes/class-conditions.php:92
+msgid "Country"
+msgstr ""
+
+#: includes/class-conditions.php:93
+msgid "Browser"
+msgstr ""
+
+#: includes/class-conditions.php:94
+msgid "Operating system"
+msgstr ""
+
+#: includes/class-conditions.php:95
+msgid "Site language"
+msgstr ""
+
+#: includes/class-conditions.php:96
+msgid "IP address"
+msgstr ""
+
+#: includes/class-conditions.php:97
+msgid "IP range / CIDR (Business)"
+msgstr ""
+
+#: includes/class-conditions.php:98
+msgid "User meta"
+msgstr ""
+
+#: includes/class-conditions.php:99
+msgid "Post meta"
+msgstr ""
+
+#: includes/class-conditions.php:100
+msgid "ACF field"
+msgstr ""
+
+#: includes/class-conditions.php:101
+msgid "ACF options field"
+msgstr ""
+
+#: includes/class-conditions.php:102
+msgid "ACF repeater row count"
+msgstr ""
+
+#: includes/class-conditions.php:103
+msgid "Custom taxonomy"
+msgstr ""
+
+#: includes/class-conditions.php:104
+msgid "Page/post ancestor"
+msgstr ""
+
+#: includes/class-conditions.php:105
+msgid "Rule set (reusable audience)"
+msgstr ""
+
+#: includes/class-conditions.php:109
+msgid "Purchased product (last N days)"
+msgstr ""
+
+#: includes/class-conditions.php:110
+msgid "Purchased from category"
+msgstr ""
+
+#: includes/class-conditions.php:111
+msgid "Lifetime orders"
+msgstr ""
+
+#: includes/class-conditions.php:112
+msgid "Lifetime spend"
+msgstr ""
+
+#: includes/class-conditions.php:113
+msgid "Cart contents"
+msgstr ""
+
+#: includes/class-conditions.php:114
+msgid "Cart subtotal"
+msgstr ""
+
+#: includes/class-conditions.php:115
+msgid "Cart weight (Business)"
+msgstr ""
+
+#: includes/class-conditions.php:116
+msgid "Cart shipping class (Business)"
+msgstr ""
+
+#: includes/class-conditions.php:117
+msgid "Active subscription"
+msgstr ""
+
+#: includes/class-conditions.php:118
+msgid "Coupon used"
+msgstr ""
+
+#: includes/class-conditions.php:119
+msgid "Shipping country"
+msgstr ""
+
+#: includes/class-conditions.php:120
+msgid "Has left a review"
+msgstr ""
+
+#: includes/class-conditions.php:121
+msgid "Days since last order"
+msgstr ""
+
+#: includes/class-conditions.php:122
+msgid "Cart item quantity"
+msgstr ""
+
+#: includes/class-conditions.php:123
+msgid "Cart contains category"
+msgstr ""
+
+#: includes/class-conditions.php:124
+msgid "Stock status (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:125
+msgid "Stock quantity (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:126
+msgid "Sale status (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:127
+msgid "Product category (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:128
+msgid "Price (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:129
+msgid "Featured (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:130
+msgid "Product type (current product)"
+msgstr ""
+
+#: includes/class-conditions.php:145
+msgid "is any of"
+msgstr ""
+
+#: includes/class-conditions.php:146
+msgid "is none of"
+msgstr ""
+
+#: includes/class-conditions.php:150
+msgid "equals"
+msgstr ""
+
+#: includes/class-conditions.php:151
+msgid "does not equal"
+msgstr ""
+
+#: includes/class-conditions.php:152
+#: includes/class-conditions.php:195
+#: includes/class-conditions.php:237
+msgid "contains"
+msgstr ""
+
+#: includes/class-conditions.php:153
+msgid "exists"
+msgstr ""
+
+#: includes/class-conditions.php:154
+msgid "does not exist"
+msgstr ""
+
+#: includes/class-conditions.php:161
+msgid "Login status"
+msgstr ""
+
+#: includes/class-conditions.php:162
+msgid "Logged in"
+msgstr ""
+
+#: includes/class-conditions.php:162
+msgid "Logged out (visitor)"
+msgstr ""
+
+#: includes/class-conditions.php:165
+msgid "User role"
+msgstr ""
+
+#: includes/class-conditions.php:168
+msgid "Specific users"
+msgstr ""
+
+#: includes/class-conditions.php:171
+msgid "User capability"
+msgstr ""
+
+#: includes/class-conditions.php:172
+msgid "has"
+msgstr ""
+
+#: includes/class-conditions.php:172
+msgid "does not have"
+msgstr ""
+
+#: includes/class-conditions.php:176
+msgid "Account age (days)"
+msgstr ""
+
+#: includes/class-conditions.php:177
+#: includes/class-conditions.php:205
+#: includes/class-conditions.php:210
+msgid "is more than"
+msgstr ""
+
+#: includes/class-conditions.php:177
+#: includes/class-conditions.php:205
+#: includes/class-conditions.php:210
+msgid "is less than"
+msgstr ""
+
+#: includes/class-conditions.php:182
+msgid "Device type"
+msgstr ""
+
+#: includes/class-conditions.php:186
+msgid "URL parameter"
+msgstr ""
+
+#: includes/class-conditions.php:187
+msgid "Parameter"
+msgstr ""
+
+#: includes/class-conditions.php:190
+msgid "Cookie"
+msgstr ""
+
+#: includes/class-conditions.php:191
+msgid "Cookie name"
+msgstr ""
+
+#: includes/class-conditions.php:194
+msgid "Referrer"
+msgstr ""
+
+#: includes/class-conditions.php:195
+#: includes/class-conditions.php:238
+msgid "does not contain"
+msgstr ""
+
+#: includes/class-conditions.php:201
+msgid "Post author"
+msgstr ""
+
+#: includes/class-conditions.php:204
+msgid "Published age (days)"
+msgstr ""
+
+#: includes/class-conditions.php:206
+msgid "Elapsed days since publication. A cached page keeps the old result until the cache expires or is purged."
+msgstr ""
+
+#: includes/class-conditions.php:209
+msgid "Modified age (days)"
+msgstr ""
+
+#: includes/class-conditions.php:211
+msgid "Elapsed days since the last modification. A cached page keeps the old result until the cache expires or is purged."
+msgstr ""
+
+#: includes/class-conditions.php:214
+msgid "Categories / tags (includes descendants)"
+msgstr ""
+
+#: includes/class-conditions.php:217
+msgid "Specific Page or Post"
+msgstr ""
+
+#: includes/class-conditions.php:220
+msgid "Post type"
+msgstr ""
+
+#: includes/class-conditions.php:223
+msgid "Page view"
+msgstr ""
+
+#: includes/class-conditions.php:224
+msgid "Singular"
+msgstr ""
+
+#: includes/class-conditions.php:224
+msgid "Archive"
+msgstr ""
+
+#: includes/class-conditions.php:227
+msgid "Page type"
+msgstr ""
+
+#: includes/class-conditions.php:228
+msgid "Homepage, blog index, search results, 404, author and other archives. A page can be several types at once, e.g. a category archive is also \"Any archive\"."
+msgstr ""
+
+#: includes/class-conditions.php:231
+msgid "URL path"
+msgstr ""
+
+#: includes/class-conditions.php:233
+msgid "is"
+msgstr ""
+
+#: includes/class-conditions.php:234
+msgid "is not"
+msgstr ""
+
+#: includes/class-conditions.php:235
+msgid "is or is inside"
+msgstr ""
+
+#: includes/class-conditions.php:236
+msgid "is not and is not inside"
+msgstr ""
+
+#: includes/class-conditions.php:241
+msgid "Comma-separated paths, without the domain. Use * as a wildcard with \"is\". \"is or is inside\" /blog matches /blog and every page below it. Not case-sensitive; query strings are ignored."
+msgstr ""
+
+#: includes/class-conditions.php:246
+msgid "Day of week"
+msgstr ""
+
+#: includes/class-conditions.php:249
+msgid "Time of day"
+msgstr ""
+
+#: includes/class-conditions.php:250
+msgid "is between"
+msgstr ""
+
+#: includes/class-conditions.php:250
+msgid "is not between"
+msgstr ""
+
+#: includes/class-conditions.php:253
+msgid "Date range"
+msgstr ""
+
+#: includes/class-conditions.php:254
+msgid "is within"
+msgstr ""
+
+#: includes/class-conditions.php:254
+msgid "is outside"
+msgstr ""
+
+#: includes/class-engine.php:167
+msgid "Visitor-specific rule"
+msgstr ""
+
+#: includes/class-frontend.php:146
+msgid "Block"
+msgstr ""
+
+#: includes/class-frontend.php:314
+#: includes/class-frontend.php:337
+#: includes/class-inspector.php:88
+#: includes/class-menus.php:254
+msgid "Hidden from this visitor by Visigate"
+msgstr ""
+
+#: includes/class-frontend.php:406
+msgid "[visigate] shortcode"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-frontend.php:468
+#, php-format
+msgid "%s: hide hidden content"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-frontend.php:468
+#, php-format
+msgid "%s: reveal hidden content"
+msgstr ""
+
+#. translators: 1: entry number, 2: content label.
+#: includes/class-inspector.php:94
+#, php-format
+msgid "#%1$d Shown by Visigate (%2$s)"
+msgstr ""
+
+#: includes/class-inspector.php:94
+#: includes/class-inspector.php:97
+#: includes/class-inspector.php:100
+#: includes/class-inspector.php:595
+#: includes/class-inspector.php:614
+msgid "Content"
+msgstr ""
+
+#. translators: 1: entry number, 2: content label.
+#: includes/class-inspector.php:97
+#, php-format
+msgid "#%1$d Hidden by Visigate · fallback shown (%2$s)"
+msgstr ""
+
+#. translators: 1: entry number, 2: content label.
+#: includes/class-inspector.php:100
+#, php-format
+msgid "#%1$d Hidden by Visigate (%2$s)"
+msgstr ""
+
+#: includes/class-inspector.php:103
+#: includes/class-inspector.php:821
+msgid "Hide when"
+msgstr ""
+
+#: includes/class-inspector.php:103
+#: includes/class-inspector.php:821
+msgid "Show only when"
+msgstr ""
+
+#: includes/class-inspector.php:104
+#: includes/class-inspector.php:829
+msgid "allows"
+msgstr ""
+
+#: includes/class-inspector.php:104
+#: includes/class-inspector.php:829
+msgid "hides"
+msgstr ""
+
+#: includes/class-inspector.php:115
+#: includes/class-inspector.php:847
+#: assets/js/builder.js:677
+msgid "OR"
+msgstr ""
+
+#: includes/class-inspector.php:119
+#: includes/class-inspector.php:854
+msgid "(incomplete, ignored)"
+msgstr ""
+
+#: includes/class-inspector.php:208
+msgid "PHP template or add-on check, e.g. visigate_visible()"
+msgstr ""
+
+#. translators: 1: rule set title, 2: rule set ID.
+#: includes/class-inspector.php:244
+#, php-format
+msgid "Rule set “%1$s” (#%2$d)"
+msgstr ""
+
+#: includes/class-inspector.php:246
+msgid "Custom rules"
+msgstr ""
+
+#. translators: 1: rule set title, 2: rule set ID, 3: "in the Trash" or "not published".
+#: includes/class-inspector.php:268
+#, php-format
+msgid "Rule set “%1$s” (#%2$d) is %3$s, so content that uses it is hidden."
+msgstr ""
+
+#: includes/class-inspector.php:271
+msgid "in the Trash"
+msgstr ""
+
+#: includes/class-inspector.php:271
+#: includes/class-ruleset.php:88
+msgid "not published"
+msgstr ""
+
+#. translators: %d: rule set ID.
+#: includes/class-inspector.php:275
+#, php-format
+msgid "Rule set #%d no longer exists, so content that uses it is hidden."
+msgstr ""
+
+#. translators: %d: rule set ID.
+#: includes/class-inspector.php:280
+#: includes/class-menus.php:56
+#, php-format
+msgid "Rule set #%d"
+msgstr ""
+
+#. translators: %d: number of the item in the inspector panel.
+#: includes/class-inspector.php:311
+#, php-format
+msgid "Hidden by Visigate · #%d"
+msgstr ""
+
+#: includes/class-inspector.php:369
+msgid "Always hide is on, so any conditions are not used."
+msgstr ""
+
+#: includes/class-inspector.php:373
+msgid "No conditions, so the content is always visible."
+msgstr ""
+
+#. translators: %s: condition type.
+#: includes/class-inspector.php:413
+#, php-format
+msgid "Unavailable condition “%s” (its add-on is inactive, so it counts as not met)"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-inspector.php:456
+#, php-format
+msgid "(last %d days)"
+msgstr ""
+
+#: includes/class-inspector.php:503
+msgid "Inspect rules on this page"
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of checks, 3: number hidden.
+#: includes/class-inspector.php:559
+#, php-format
+msgid "%1$s: %2$d checked · %3$d hidden"
+msgstr ""
+
+#. translators: %s: what is simulated, e.g. "Logged-out visitor · Mobile".
+#: includes/class-inspector.php:572
+#: includes/class-view-as.php:334
+#, php-format
+msgid "Viewing as: %s"
+msgstr ""
+
+#. translators: %s: list of condition names.
+#: includes/class-inspector.php:580
+#, php-format
+msgid "Page caching: this page is excluded because it uses visitor-specific conditions (%s)."
+msgstr ""
+
+#. translators: %s: list of condition names.
+#: includes/class-inspector.php:581
+#, php-format
+msgid "Page caching: this page uses visitor-specific conditions (%s), but automatic cache exclusion is off in Settings. Cached copies may show the wrong content."
+msgstr ""
+
+#: includes/class-inspector.php:584
+msgid "Page caching: no visitor-specific conditions ran, so this page can be cached safely."
+msgstr ""
+
+#: includes/class-inspector.php:590
+msgid "No visibility rules ran on this page."
+msgstr ""
+
+#: includes/class-inspector.php:593
+msgid "Click to locate on page"
+msgstr ""
+
+#: includes/class-inspector.php:599
+msgid "Hidden by parent"
+msgstr ""
+
+#: includes/class-inspector.php:603
+msgid "Hidden · fallback shown"
+msgstr ""
+
+#. translators: 1: parent entry number, 2: parent element label.
+#: includes/class-inspector.php:614
+#, php-format
+msgid "Hidden because parent #%1$d %2$s is hidden."
+msgstr ""
+
+#. translators: 1: post title, 2: post ID.
+#: includes/class-inspector.php:622
+#, php-format
+msgid "In loop item: %1$s (#%2$d)"
+msgstr ""
+
+#: includes/class-inspector.php:635
+msgid "Stop inspecting"
+msgstr ""
+
+#: includes/class-inspector.php:637
+msgid "Turn on inspect mode"
+msgstr ""
+
+#: includes/class-inspector.php:638
+msgid "to mark each hidden item on the page with its number."
+msgstr ""
+
+#: includes/class-inspector.php:724
+msgid "Not rendered on the page — no marker is available for this item."
+msgstr ""
+
+#: includes/class-inspector.php:724
+msgid "Not rendered on the page — turn on inspect mode below to mark hidden items in place."
+msgstr ""
+
+#. translators: %s: label of the hidden content that contains this one.
+#: includes/class-inspector.php:805
+#, php-format
+msgid "Inside hidden content: %s"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/class-inspector.php:836
+#, php-format
+msgid "Page conditions checked against the loop item: %s"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/class-inspector.php:837
+msgid "Set to check each loop item, but this content is not inside a loop, so the page being viewed was used."
+msgstr ""
+
+#: includes/class-inspector.php:864
+msgid "No complete conditions in this group, so it is skipped."
+msgstr ""
+
+#: includes/class-inspector.php:866
+msgid "Every condition in this group is met."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/class-menus.php:44
+#, php-format
+msgid "%s: this item has visibility rules managed by your administrator."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/class-menus.php:45
+#, php-format
+msgid "%s: visibility rules are managed by your administrator."
+msgstr ""
+
+#: includes/class-menus.php:56
+msgid "not published, item hidden"
+msgstr ""
+
+#: includes/class-menus.php:65
+msgid "Visibility"
+msgstr ""
+
+#: includes/class-menus.php:69
+msgid "Always show"
+msgstr ""
+
+#: includes/class-menus.php:70
+msgid "Custom conditions"
+msgstr ""
+
+#: includes/class-menus.php:72
+msgid "Saved rule sets"
+msgstr ""
+
+#: includes/class-menus.php:84
+msgid "Everyone sees this item. Pick custom conditions or a saved rule set to limit who sees it."
+msgstr ""
+
+#: includes/class-menus.php:85
+msgid "Create a rule set"
+msgstr ""
+
+#: includes/class-menus.php:88
+msgid "Applies to this item only. Sub-items are hidden with it."
+msgstr ""
+
+#: includes/class-menus.php:91
+msgid "Uses the saved rule set, so changes to it apply everywhere it is used. Sub-items are hidden with it."
+msgstr ""
+
+#: includes/class-menus.php:92
+#: includes/class-usage.php:384
+msgid "Edit rule set"
+msgstr ""
+
+#. translators: %s: menu item title.
+#: includes/class-menus.php:170
+#, php-format
+msgid "Menu item: %s"
+msgstr ""
+
+#: includes/class-ruleset.php:30
+msgid "Rule Set"
+msgstr ""
+
+#: includes/class-ruleset.php:32
+msgid "Add Rule Set"
+msgstr ""
+
+#: includes/class-ruleset.php:33
+msgid "Add New Rule Set"
+msgstr ""
+
+#: includes/class-ruleset.php:34
+msgid "Edit Rule Set"
+msgstr ""
+
+#: includes/class-ruleset.php:88
+msgid "in Trash"
+msgstr ""
+
+#. translators: 1: rule set title, 2: "in Trash" or "not published".
+#: includes/class-ruleset.php:90
+#, php-format
+msgid "%1$s (%2$s — content hidden)"
+msgstr ""
+
+#: includes/class-ruleset.php:96
+msgid "Visibility rules"
+msgstr ""
+
+#: includes/class-ruleset.php:109
+msgid "Use this rule set from the block editor sidebar (Visibility Rules panel), from Elementor (Advanced → Visigate), or with a shortcode:"
+msgstr ""
+
+#: includes/class-ruleset.php:166
+msgid "You cannot duplicate this rule set."
+msgstr ""
+
+#. translators: %s: original rule set title.
+#: includes/class-ruleset.php:175
+#, php-format
+msgid "%s (Copy)"
+msgstr ""
+
+#: includes/class-ruleset.php:180
+msgid "Could not create the rule set copy."
+msgstr ""
+
+#: includes/class-ruleset.php:184
+msgid "Could not save the copied visibility rules."
+msgstr ""
+
+#: includes/class-ruleset.php:195
+msgid "Rule"
+msgstr ""
+
+#: includes/class-ruleset.php:197
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-ruleset.php:249
+msgid "Category"
+msgstr ""
+
+#: includes/class-ruleset.php:249
+msgid "Tag"
+msgstr ""
+
+#. translators: 1: term name, 2: taxonomy label, 3: term ID.
+#: includes/class-ruleset.php:253
+#, php-format
+msgid "%1$s (%2$s #%3$d)"
+msgstr ""
+
+#. translators: 1: user display name, 2: user ID.
+#: includes/class-ruleset.php:272
+#, php-format
+msgid "%1$s (#%2$d)"
+msgstr ""
+
+#. translators: 1: singular post type label, 2: post ID.
+#: includes/class-ruleset.php:295
+#, php-format
+msgid "%1$s #%2$d"
+msgstr ""
+
+#. translators: 1: post type and ID, 2: language name.
+#: includes/class-ruleset.php:304
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#. translators: 1: post title, 2: post type, ID and optional language.
+#: includes/class-ruleset.php:309
+#: includes/class-usage.php:218
+#: includes/class-view-as.php:479
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-usage.php:207
+msgid "Pattern"
+msgstr ""
+
+#: includes/class-usage.php:208
+msgid "Template"
+msgstr ""
+
+#: includes/class-usage.php:209
+msgid "Template part"
+msgstr ""
+
+#: includes/class-usage.php:210
+msgid "Navigation menu"
+msgstr ""
+
+#: includes/class-usage.php:211
+msgid "Elementor template"
+msgstr ""
+
+#. translators: 1: menu item title, 2: menu name.
+#: includes/class-usage.php:243
+#, php-format
+msgid "%1$s (in %2$s)"
+msgstr ""
+
+#: includes/class-usage.php:244
+msgid "Menu item"
+msgstr ""
+
+#: includes/class-usage.php:246
+msgid "Published"
+msgstr ""
+
+#. translators: %s: widget ID.
+#: includes/class-usage.php:252
+#, php-format
+msgid "Widget %s"
+msgstr ""
+
+#: includes/class-usage.php:253
+msgid "Widget"
+msgstr ""
+
+#. translators: %d: count.
+#: includes/class-usage.php:279
+#, php-format
+msgid "%d \"Rule set\" condition"
+msgid_plural "%d \"Rule set\" conditions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-usage.php:299
+#: includes/class-usage.php:338
+msgid "Rule Set Usage"
+msgstr ""
+
+#: includes/class-usage.php:300
+msgid "Usage"
+msgstr ""
+
+#. translators: %s: rule set title.
+#: includes/class-usage.php:336
+#: includes/class-usage.php:367
+#, php-format
+msgid "Where “%s” is used"
+msgstr ""
+
+#: includes/class-usage.php:342
+msgid "Usage list refreshed."
+msgstr ""
+
+#: includes/class-usage.php:348
+msgid "All places"
+msgstr ""
+
+#: includes/class-usage.php:349
+msgid "Blocks"
+msgstr ""
+
+#: includes/class-usage.php:350
+msgid "Elementor elements"
+msgstr ""
+
+#: includes/class-usage.php:351
+msgid "Menu items"
+msgstr ""
+
+#: includes/class-usage.php:352
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/class-usage.php:354
+msgid "Filter by type"
+msgstr ""
+
+#. translators: %d: number of places.
+#: includes/class-usage.php:371
+#, php-format
+msgid "%d place uses a rule set"
+msgid_plural "%d places use rule sets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-usage.php:375
+msgid "Group by"
+msgstr ""
+
+#: includes/class-usage.php:376
+msgid "By rule set"
+msgstr ""
+
+#: includes/class-usage.php:376
+msgid "By page"
+msgstr ""
+
+#: includes/class-usage.php:391
+msgid "Refresh usage list"
+msgstr ""
+
+#: includes/class-usage.php:401
+msgid "Checks blocks, patterns, templates, template parts, navigation menus, shortcodes, widgets, Elementor elements and menu items. Revisions and trashed content are skipped. Rule sets used from PHP, such as visigate_visible( 12 ) in a theme file, cannot be detected."
+msgstr ""
+
+#: includes/class-usage.php:449
+msgid "This rule set is not published, so content that uses it is hidden from everyone. Publish it, or choose another rule set in this content."
+msgstr ""
+
+#: includes/class-usage.php:453
+msgid "This rule set is not used anywhere yet. Editing or deleting it will not change any content."
+msgstr ""
+
+#. translators: %d: number of places.
+#: includes/class-usage.php:459
+#, php-format
+msgid "Used in %d place. Changes to this rule set apply to all of them."
+msgid_plural "Used in %d places. Changes to this rule set apply to all of them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-usage.php:492
+msgid "No rule sets yet."
+msgstr ""
+
+#. translators: %d: number of places.
+#: includes/class-usage.php:516
+#, php-format
+msgid "See all %d places"
+msgstr ""
+
+#: includes/class-usage.php:520
+msgid "No rule set is used in this type of content."
+msgstr ""
+
+#: includes/class-usage.php:520
+msgid "No rule set is used anywhere yet. Choose one in the block editor sidebar, in Elementor (Advanced → Visigate), on a menu item, or with a shortcode."
+msgstr ""
+
+#: includes/class-usage.php:527
+msgid "Not used anywhere:"
+msgstr ""
+
+#: includes/class-usage.php:551
+msgid "Nothing found for this filter."
+msgstr ""
+
+#: includes/class-usage.php:593
+msgid "Not published: content using it is hidden"
+msgstr ""
+
+#: includes/class-usage.php:601
+msgid "Where it’s used"
+msgstr ""
+
+#: includes/class-usage.php:607
+msgid "Not used anywhere yet."
+msgstr ""
+
+#. translators: %d: number of places.
+#: includes/class-usage.php:620
+#, php-format
+msgid "View all %d place"
+msgid_plural "View all %d places"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of places.
+#: includes/class-usage.php:637
+#, php-format
+msgid "This rule set is used in %d places. Changes you save here apply to all of them."
+msgstr ""
+
+#: includes/class-usage.php:639
+msgid "See where"
+msgstr ""
+
+#: includes/class-view-as.php:334
+msgid "custom"
+msgstr ""
+
+#: includes/class-view-as.php:347
+#: includes/class-view-as.php:534
+msgid "Me (my real account)"
+msgstr ""
+
+#: includes/class-view-as.php:371
+#: includes/class-view-as.php:551
+msgid "Device"
+msgstr ""
+
+#: includes/class-view-as.php:373
+#: includes/class-view-as.php:555
+msgid "My real device"
+msgstr ""
+
+#: includes/class-view-as.php:393
+msgid "More options…"
+msgstr ""
+
+#. translators: %s: what is being simulated, e.g. "Logged-out visitor · Mobile".
+#: includes/class-view-as.php:412
+#, php-format
+msgid "Stop viewing as %s"
+msgstr ""
+
+#. translators: %s: what is being simulated, e.g. "Logged-out visitor · Mobile".
+#: includes/class-view-as.php:413
+msgid "Stop previewing"
+msgstr ""
+
+#: includes/class-view-as.php:424
+#: includes/class-view-as.php:425
+#: includes/class-view-as.php:516
+msgid "View As"
+msgstr ""
+
+#. translators: %s: language name.
+#: includes/class-view-as.php:450
+#, php-format
+msgid "Home page (%s)"
+msgstr ""
+
+#. translators: %s: language name.
+#: includes/class-view-as.php:451
+#: includes/class-view-as.php:456
+msgid "Home page"
+msgstr ""
+
+#: includes/class-view-as.php:513
+msgid "You (nothing simulated)"
+msgstr ""
+
+#: includes/class-view-as.php:519
+msgid "Stopped. You now see the site as yourself again."
+msgstr ""
+
+#: includes/class-view-as.php:526
+msgid "Preview a page as someone else"
+msgstr ""
+
+#: includes/class-view-as.php:547
+msgid "A role preview matches role and capability rules for that role. Specific-user rules do not match, and account age uses your own account."
+msgstr ""
+
+#: includes/class-view-as.php:578
+msgid "Simulate Pro conditions"
+msgstr ""
+
+#: includes/class-view-as.php:579
+msgid "Visigate Pro can also simulate country, cookies, referrer and WooCommerce states, and its Business plan can preview a chosen date and time."
+msgstr ""
+
+#: includes/class-view-as.php:580
+#: assets/js/builder.js:600
+msgid "Learn more"
+msgstr ""
+
+#: includes/class-view-as.php:585
+msgid "Page"
+msgstr ""
+
+#: includes/class-view-as.php:594
+msgid "Open this page as this visitor"
+msgstr ""
+
+#: includes/class-view-as.php:594
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-view-as.php:595
+msgid "Inspect here"
+msgstr ""
+
+#: includes/class-view-as.php:600
+msgid "The page opens in a new tab and this screen stays open. You stay logged in, and a bar at the top of the page shows who you are viewing as, with Stop previewing."
+msgstr ""
+
+#: includes/class-view-as.php:605
+msgid "Rule inspector"
+msgstr ""
+
+#: includes/class-view-as.php:610
+msgid "Checking the page…"
+msgstr ""
+
+#: includes/class-view-as.php:613
+msgid "See why each piece of content is shown or hidden."
+msgstr ""
+
+#: includes/class-view-as.php:614
+msgid "Choose a visitor and a page, then press Inspect here. Every block, Elementor element and menu item with a rule is listed with the conditions that passed or failed."
+msgstr ""
+
+#: includes/class-warnings.php:124
+msgid "A date range has ended"
+msgstr ""
+
+#: includes/class-warnings.php:127
+msgid "Uses conditions from an inactive add-on (they count as not met)"
+msgstr ""
+
+#: includes/integrations/elementor-atomic.php:30
+#: includes/integrations/elementor.php:122
+#: assets/js/editor.js:101
+msgid "— None —"
+msgstr ""
+
+#: includes/integrations/elementor-atomic.php:36
+#: assets/js/editor.js:124
+msgid "Saved rule set"
+msgstr ""
+
+#: includes/integrations/elementor-atomic.php:39
+#: includes/integrations/elementor.php:156
+msgid "Custom rules for this element"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/integrations/elementor-atomic.php:45
+#: includes/integrations/elementor.php:105
+#: includes/integrations/elementor.php:135
+#, php-format
+msgid "%s: Visibility"
+msgstr ""
+
+#: includes/integrations/elementor-atomic.php:46
+#: includes/integrations/elementor.php:161
+msgid "If a saved rule set is selected, both it and these custom rules must allow this element to show."
+msgstr ""
+
+#. translators: 1: Elementor element name, 2: element ID.
+#: includes/integrations/elementor.php:54
+#, php-format
+msgid "Elementor %1$s (#%2$s)"
+msgstr ""
+
+#: includes/integrations/elementor.php:115
+msgid "Visibility rules on this site are managed by your administrator."
+msgstr ""
+
+#. translators: %s: link
+#: includes/integrations/elementor.php:148
+#, php-format
+msgid "Create or edit rule sets under %s."
+msgstr ""
+
+#: assets/js/builder.js:150
+msgid "Always hidden — existing conditions are preserved until you turn this off."
+msgstr ""
+
+#: assets/js/builder.js:156
+msgid "No conditions yet — content is always visible."
+msgstr ""
+
+#: assets/js/builder.js:158
+msgid "Hide when: "
+msgstr ""
+
+#: assets/js/builder.js:158
+msgid "Show only when: "
+msgstr ""
+
+#: assets/js/builder.js:221
+msgid "Always hide is on, so this content is hidden for everyone and the conditions below are not used."
+msgstr ""
+
+#. translators: %d: condition group number
+#: assets/js/builder.js:229
+#, js-format
+msgid "Group %d: "
+msgstr ""
+
+#. translators: %s: condition type
+#: assets/js/builder.js:232
+#, js-format
+msgid "\"%s\" needs an add-on that is not active, so it counts as not met."
+msgstr ""
+
+#. translators: %s: condition name
+#: assets/js/builder.js:235
+#, js-format
+msgid "\"%s\" is incomplete and is ignored until you fill it in."
+msgstr ""
+
+#: assets/js/builder.js:242
+msgid "this group has no complete conditions, so it is skipped."
+msgstr ""
+
+#: assets/js/builder.js:257
+msgid "it requires the visitor to be both logged in and logged out"
+msgstr ""
+
+#. translators: %s: condition name
+#: assets/js/builder.js:264
+#, js-format
+msgid "logged-out visitors have no account, so \"%s\" cannot match"
+msgstr ""
+
+#. translators: %s: condition name
+#: assets/js/builder.js:302
+#, js-format
+msgid "its \"%s\" conditions exclude each other"
+msgstr ""
+
+#. translators: %s: condition name
+#: assets/js/builder.js:328
+#, js-format
+msgid "its \"%s\" limits cannot both be met"
+msgstr ""
+
+#: assets/js/builder.js:335
+msgid "its time of day starts and ends at the same minute"
+msgstr ""
+
+#: assets/js/builder.js:341
+msgid "its date range ends before it starts"
+msgstr ""
+
+#. translators: %s: end date
+#: assets/js/builder.js:346
+#, js-format
+msgid "the date range ended on %s, so this group can no longer match."
+msgstr ""
+
+#. translators: %s: end date
+#: assets/js/builder.js:347
+#, js-format
+msgid "the date range ended on %s, so \"is outside\" is now always true."
+msgstr ""
+
+#. translators: %s: reason, e.g. "it requires the visitor to be both logged in and logged out"
+#: assets/js/builder.js:357
+#, js-format
+msgid "Group %d can never match: "
+msgstr ""
+
+#: assets/js/builder.js:357
+msgid "These conditions can never all be true: "
+msgstr ""
+
+#: assets/js/builder.js:367
+msgid "No complete conditions yet, so this content is never hidden."
+msgstr ""
+
+#: assets/js/builder.js:368
+msgid "No complete conditions yet, so this content is always visible."
+msgstr ""
+
+#. translators: 1: condition name, 2: list of items
+#: assets/js/builder.js:436
+#, js-format
+msgid "\"%1$s\" points at items that were deleted or unpublished: %2$s. Remove them or pick others."
+msgstr ""
+
+#: assets/js/builder.js:470
+msgid "Values"
+msgstr ""
+
+#: assets/js/builder.js:509
+msgid "Search…"
+msgstr ""
+
+#: assets/js/builder.js:551
+msgid "Value"
+msgstr ""
+
+#: assets/js/builder.js:556
+#: assets/js/builder.js:562
+msgid "From"
+msgstr ""
+
+#: assets/js/builder.js:557
+#: assets/js/builder.js:563
+msgid "To"
+msgstr ""
+
+#: assets/js/builder.js:575
+msgid "Unavailable condition: "
+msgstr ""
+
+#: assets/js/builder.js:576
+msgid "Remove"
+msgstr ""
+
+#: assets/js/builder.js:583
+msgid "Condition"
+msgstr ""
+
+#: assets/js/builder.js:584
+msgid "Remove condition"
+msgstr ""
+
+#: assets/js/builder.js:587
+msgid "Operator"
+msgstr ""
+
+#: assets/js/builder.js:592
+msgid "Within last N days (0 = any time)"
+msgstr ""
+
+#: assets/js/builder.js:597
+msgid "Editing this condition requires the "
+msgstr ""
+
+#: assets/js/builder.js:597
+msgid " plan. It keeps working on your site."
+msgstr ""
+
+#: assets/js/builder.js:598
+msgid "This condition requires the Visigate Pro add-on."
+msgstr ""
+
+#: assets/js/builder.js:612
+msgid "AND"
+msgstr ""
+
+#: assets/js/builder.js:636
+msgid "Add condition (AND)"
+msgstr ""
+
+#: assets/js/builder.js:650
+msgid "Hide this content regardless of conditions. Turn off to restore your existing rules."
+msgstr ""
+
+#: assets/js/builder.js:661
+msgid "Action"
+msgstr ""
+
+#: assets/js/builder.js:664
+msgid "Show this content only when…"
+msgstr ""
+
+#: assets/js/builder.js:665
+msgid "Hide this content when…"
+msgstr ""
+
+#: assets/js/builder.js:699
+msgid "Add OR group"
+msgstr ""
+
+#: assets/js/builder.js:699
+msgid "Add condition"
+msgstr ""
+
+#. translators: %s: plugin display name
+#: assets/js/editor.js:27
+#, js-format
+msgid "Open %s"
+msgstr ""
+
+#: assets/js/editor.js:41
+msgid "mobile"
+msgstr ""
+
+#: assets/js/editor.js:41
+msgid "tablet"
+msgstr ""
+
+#: assets/js/editor.js:41
+msgid "desktop"
+msgstr ""
+
+#: assets/js/editor.js:62
+msgid "Hidden for everyone by the WordPress \"Hide\" setting."
+msgstr ""
+
+#. translators: %s: comma-separated list of devices, e.g. "mobile, tablet"
+#: assets/js/editor.js:63
+#, js-format
+msgid "Hidden by WordPress on %s."
+msgstr ""
+
+#: assets/js/editor.js:80
+msgid "Visibility rules below have no effect until the block is shown again."
+msgstr ""
+
+#: assets/js/editor.js:81
+msgid "On other devices, these rules decide who sees it. Both must allow the block to show."
+msgstr ""
+
+#: assets/js/editor.js:85
+msgid "Show block again"
+msgstr ""
+
+#: assets/js/editor.js:85
+msgid "Show on all devices"
+msgstr ""
+
+#. translators: %d: rule set ID
+#: assets/js/editor.js:113
+#, js-format
+msgid "Rule set #%d (deleted — content hidden)"
+msgstr ""
+
+#: assets/js/editor.js:118
+msgid "Visibility Rules"
+msgstr ""
+
+#: assets/js/editor.js:121
+msgid "The saved rule set below is not published, so this content is hidden from everyone. Restore or publish the rule set, or choose another one."
+msgstr ""
+
+#: assets/js/editor.js:128
+msgid "Create a reusable rule set"
+msgstr ""
+
+#: assets/js/editor.js:132
+msgid "Custom rules for this pattern"
+msgstr ""
+
+#: assets/js/editor.js:132
+msgid "Custom rules for this block"
+msgstr ""
+
+#: assets/js/editor.js:174
+msgid "Synced pattern"
+msgstr ""
+
+#: assets/js/editor.js:196
+msgid "— Select a pattern —"
+msgstr ""
+
+#: assets/js/editor.js:201
+#: assets/js/editor.js:230
+msgid "Pattern Visibility"
+msgstr ""
+
+#: assets/js/editor.js:204
+msgid "Pattern placement"
+msgstr ""
+
+#: assets/js/editor.js:211
+msgid "Select a pattern on the page or choose a placement above. These rules apply to this placement of the pattern."
+msgstr ""
+
+#: assets/js/editor.js:212
+msgid "Insert a pattern to configure visibility for its placement."
+msgstr ""
+
+#: assets/js/editor.js:234
+msgid "Visigate"
+msgstr ""
+
+#: assets/js/editor.js:237
+msgid "Manage visibility rules for pattern placements on this page."
+msgstr ""
+
+#: assets/js/editor.js:261
+msgid "Its saved rule set is not published, so it is hidden from everyone."
+msgstr ""
+
+#. translators: %d: number of blocks
+#: assets/js/editor.js:285
+#, js-format
+msgid "Visibility rule warnings (%d)"
+msgstr ""
+
+#: assets/js/editor.js:289
+msgid "Check these before publishing. You can still publish as is."
+msgstr ""
+
+#: assets/js/editor.js:296
+msgid "Select block"
+msgstr ""
+
+#: assets/js/menus.js:28
+msgid "Custom visibility"
+msgstr ""
+
+#: assets/js/menus.js:44
+msgid "Visibility:"
+msgstr ""
+
+#. translators: %d: number of places.
+#: assets/js/usage.js:26
+#, js-format
+msgid "The selected rule sets are used in %d places."
+msgstr ""
+
+#. translators: %d: number of places.
+#: assets/js/usage.js:27
+#, js-format
+msgid "This rule set is used in %d places."
+msgstr ""
+
+#: assets/js/usage.js:28
+msgid "Content that uses a deleted or trashed rule set is hidden from everyone until you choose another rule set. Continue?"
+msgstr ""

@@ -577,10 +577,8 @@ class Visigate_Inspector {
 					<?php
 					if ( $reasons ) {
 						$msg = Visigate_Admin::opt( 'auto_nocache' )
-							/* translators: %s: list of condition names. */
-							? __( 'Page caching: this page is excluded because it uses visitor-specific conditions (%s).', 'visigate' )
-							/* translators: %s: list of condition names. */
-							: __( 'Page caching: this page uses visitor-specific conditions (%s), but automatic cache exclusion is off in Settings. Cached copies may show the wrong content.', 'visigate' );
+							? /* translators: %s: list of condition names. */ __( 'Page caching: this page is excluded because it uses visitor-specific conditions (%s).', 'visigate' )
+							: /* translators: %s: list of condition names. */ __( 'Page caching: this page uses visitor-specific conditions (%s), but automatic cache exclusion is off in Settings. Cached copies may show the wrong content.', 'visigate' );
 						echo esc_html( sprintf( $msg, implode( ', ', $reasons ) ) );
 					} else {
 						esc_html_e( 'Page caching: no visitor-specific conditions ran, so this page can be cached safely.', 'visigate' );
@@ -835,8 +833,7 @@ class Visigate_Inspector {
 					<?php
 					echo esc_html(
 						null !== $part['subject']
-							/* translators: %s: post title. */
-							? sprintf( __( 'Page conditions checked against the loop item: %s', 'visigate' ), get_the_title( (int) $part['subject'] ) )
+							? sprintf( /* translators: %s: post title. */ __( 'Page conditions checked against the loop item: %s', 'visigate' ), get_the_title( (int) $part['subject'] ) )
 							: __( 'Set to check each loop item, but this content is not inside a loop, so the page being viewed was used.', 'visigate' )
 					);
 					?>

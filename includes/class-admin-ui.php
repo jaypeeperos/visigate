@@ -306,10 +306,10 @@ class Visigate_Admin_UI {
 			$text = 1 === $n
 				? ( $show ? __( 'Show when this condition matches.', 'visigate' ) : __( 'Hide when this condition matches.', 'visigate' ) )
 				/* translators: %d: number of conditions */
-				: sprintf( $show ? __( 'Show when all %d conditions match.', 'visigate' ) : __( 'Hide when all %d conditions match.', 'visigate' ), $n );
+				: sprintf( $show ? /* translators: %d: number of conditions */ __( 'Show when all %d conditions match.', 'visigate' ) : /* translators: %d: number of conditions */ __( 'Hide when all %d conditions match.', 'visigate' ), $n );
 		} else {
 			/* translators: %d: number of condition groups */
-			$text = sprintf( $show ? __( 'Show when any of %d groups matches.', 'visigate' ) : __( 'Hide when any of %d groups matches.', 'visigate' ), $groups );
+			$text = sprintf( $show ? __( 'Show when any of %d groups matches.', 'visigate' ) : /* translators: %d: number of condition groups */ __( 'Hide when any of %d groups matches.', 'visigate' ), $groups );
 		}
 		return array( 'state' => 'active', 'text' => $text, 'chips' => array_values( $chips ) );
 	}
@@ -363,13 +363,13 @@ class Visigate_Admin_UI {
 	/** "21 blocks · 11 Elementor elements · 6 menu items", skipping zeros. */
 	public static function kinds_text( $kinds ) {
 		$labels = array(
-			/* translators: %d: count */
+			/* translators: %d: count. */
 			'block'     => _n_noop( '%d block', '%d blocks', 'visigate' ),
-			/* translators: %d: count */
+			/* translators: %d: count. */
 			'elementor' => _n_noop( '%d Elementor element', '%d Elementor elements', 'visigate' ),
-			/* translators: %d: count */
+			/* translators: %d: count. */
 			'menu'      => _n_noop( '%d menu item', '%d menu items', 'visigate' ),
-			/* translators: %d: count */
+			/* translators: %d: count. */
 			'shortcode' => _n_noop( '%d shortcode', '%d shortcodes', 'visigate' ),
 		);
 		$parts = array();
@@ -446,12 +446,12 @@ class Visigate_Admin_UI {
 			<div class="vg-stats">
 				<a class="vg-stat is-solid" href="<?php echo esc_url( Visigate_Admin_Rules::url() ); ?>">
 					<span class="vg-stat-label"><?php esc_html_e( 'Shown by rules', 'visigate' ); ?></span>
-					<span class="vg-stat-value"><?php /* translators: %d: number of rule sets */ echo esc_html( sprintf( _n( '%d rule set', '%d rule sets', $active, 'visigate' ), $active ) ); ?></span>
+					<span class="vg-stat-value"><?php echo esc_html( sprintf( /* translators: %d: number of rule sets. */ _n( '%d rule set', '%d rule sets', $active, 'visigate' ), $active ) ); ?></span>
 					<span class="vg-stat-note"><?php esc_html_e( 'published and checking visitors', 'visigate' ); ?></span>
 				</a>
 				<a class="vg-stat is-ghost" href="<?php echo esc_url( Visigate_Admin_Rules::url() ); ?>">
 					<span class="vg-stat-label"><?php esc_html_e( 'Always hidden', 'visigate' ); ?></span>
-					<span class="vg-stat-value"><?php /* translators: %d: number of rule sets */ echo esc_html( sprintf( _n( '%d rule set', '%d rule sets', $hidden, 'visigate' ), $hidden ) ); ?></span>
+					<span class="vg-stat-value"><?php echo esc_html( sprintf( /* translators: %d: number of rule sets. */ _n( '%d rule set', '%d rule sets', $hidden, 'visigate' ), $hidden ) ); ?></span>
 					<span class="vg-stat-note"><?php esc_html_e( 'paused, conditions kept', 'visigate' ); ?></span>
 				</a>
 				<a class="vg-stat" href="<?php echo esc_url( Visigate_Usage::usage_url() ); ?>">
@@ -510,7 +510,7 @@ class Visigate_Admin_UI {
 									</div>
 									<span>
 										<?php if ( $r['uses'] ) : ?>
-											<a href="<?php echo esc_url( Visigate_Usage::usage_url( $p->ID ) ); ?>"><?php /* translators: %d: number of places */ echo esc_html( sprintf( _n( '%d place', '%d places', $r['uses'], 'visigate' ), $r['uses'] ) ); ?></a>
+											<a href="<?php echo esc_url( Visigate_Usage::usage_url( $p->ID ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of places. */ _n( '%d place', '%d places', $r['uses'], 'visigate' ), $r['uses'] ) ); ?></a>
 										<?php else : ?>
 											<span class="vg-muted"><?php esc_html_e( 'Not used', 'visigate' ); ?></span>
 										<?php endif; ?>

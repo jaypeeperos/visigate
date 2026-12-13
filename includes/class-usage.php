@@ -215,8 +215,7 @@ class Visigate_Usage {
 				$language = apply_filters( 'wpml_post_language_details', null, $post->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
 				$name     = is_array( $language ) ? ( $language['display_name'] ?? $language['language_code'] ?? '' ) : '';
 				if ( is_string( $name ) && '' !== $name ) {
-					/* translators: 1: post title, 2: language name. */
-					$d['title'] = sprintf( __( '%1$s (%2$s)', 'visigate' ), $d['title'], $name );
+					$d['title'] = sprintf( /* translators: 1: post title, 2: post type, ID and optional language. */ __( '%1$s (%2$s)', 'visigate' ), $d['title'], $name );
 				}
 			}
 			$d['type']  = $labels[ $post->post_type ] ?? ( $type ? $type->labels->singular_name : $post->post_type );
@@ -264,20 +263,16 @@ class Visigate_Usage {
 			$n = (int) $n;
 			switch ( $kind ) {
 				case 'block':
-					/* translators: %d: count. */
-					$parts[] = sprintf( _n( '%d block', '%d blocks', $n, 'visigate' ), $n );
+					$parts[] = sprintf( /* translators: %d: count. */ _n( '%d block', '%d blocks', $n, 'visigate' ), $n );
 					break;
 				case 'shortcode':
-					/* translators: %d: count. */
-					$parts[] = sprintf( _n( '%d shortcode', '%d shortcodes', $n, 'visigate' ), $n );
+					$parts[] = sprintf( /* translators: %d: count. */ _n( '%d shortcode', '%d shortcodes', $n, 'visigate' ), $n );
 					break;
 				case 'elementor':
-					/* translators: %d: count. */
-					$parts[] = sprintf( _n( '%d Elementor element', '%d Elementor elements', $n, 'visigate' ), $n );
+					$parts[] = sprintf( /* translators: %d: count. */ _n( '%d Elementor element', '%d Elementor elements', $n, 'visigate' ), $n );
 					break;
 				case 'menu':
-					/* translators: %d: count. */
-					$parts[] = sprintf( _n( '%d menu item', '%d menu items', $n, 'visigate' ), $n );
+					$parts[] = sprintf( /* translators: %d: count. */ _n( '%d menu item', '%d menu items', $n, 'visigate' ), $n );
 					break;
 				case 'audience':
 					/* translators: %d: count. */
@@ -425,8 +420,7 @@ class Visigate_Usage {
 		if ( 'active' !== $stat[0] && 'unused' !== $stat[0] ) {
 			echo '<span class="vg-badge ' . esc_attr( $stat[2] ) . '" style="margin-left:0">' . esc_html( $stat[1] ) . '</span>';
 		}
-		/* translators: %d: number of places. */
-		echo '<span class="vg-badge is-info">' . esc_html( sprintf( _n( '%d place', '%d places', $count, 'visigate' ), $count ) ) . '</span>';
+		echo '<span class="vg-badge is-info">' . esc_html( sprintf( /* translators: %d: number of places. */ _n( '%d place', '%d places', $count, 'visigate' ), $count ) ) . '</span>';
 		echo '</div>';
 	}
 
@@ -569,8 +563,7 @@ class Visigate_Usage {
 			if ( $d['view'] ) {
 				echo '<a href="' . esc_url( $d['view'] ) . '">' . esc_html__( 'View', 'visigate' ) . '</a>';
 			}
-			/* translators: %d: number of rule sets. */
-			echo '<span class="vg-badge is-info">' . esc_html( sprintf( _n( '%d rule set', '%d rule sets', count( $place['sets'] ), 'visigate' ), count( $place['sets'] ) ) ) . '</span>';
+			echo '<span class="vg-badge is-info">' . esc_html( sprintf( /* translators: %d: number of rule sets. */ _n( '%d rule set', '%d rule sets', count( $place['sets'] ), 'visigate' ), count( $place['sets'] ) ) ) . '</span>';
 			echo '</div><div class="vg-rows">';
 			foreach ( $place['sets'] as $set_id => $how ) {
 				$set  = $by_id[ $set_id ];
@@ -595,8 +588,7 @@ class Visigate_Usage {
 			echo '<span style="color:#646970">' . esc_html__( 'Not used', 'visigate' ) . '</span>';
 			return;
 		}
-		/* translators: %d: number of places. */
-		echo '<a href="' . esc_url( self::usage_url( $set_id ) ) . '">' . esc_html( sprintf( _n( '%d place', '%d places', $n, 'visigate' ), $n ) ) . '</a>';
+		echo '<a href="' . esc_url( self::usage_url( $set_id ) ) . '">' . esc_html( sprintf( /* translators: %d: number of places. */ _n( '%d place', '%d places', $n, 'visigate' ), $n ) ) . '</a>';
 		if ( 'publish' !== get_post_status( $set_id ) ) {
 			echo '<br><span style="color:#b32d2e">' . esc_html__( 'Not published: content using it is hidden', 'visigate' ) . '</span>';
 		}

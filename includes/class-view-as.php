@@ -409,8 +409,7 @@ class Visigate_View_As {
 	/** "Stop viewing as Logged-out visitor · Mobile", or a plain "Stop previewing" when there is nothing to name. */
 	private static function stop_label( $labels ) {
 		return $labels
-			/* translators: %s: what is being simulated, e.g. "Logged-out visitor · Mobile". */
-			? sprintf( __( 'Stop viewing as %s', 'visigate' ), implode( ' · ', $labels ) )
+			? sprintf( /* translators: %s: what is being simulated, e.g. "Logged-out visitor · Mobile". */ __( 'Stop viewing as %s', 'visigate' ), implode( ' · ', $labels ) )
 			: __( 'Stop previewing', 'visigate' );
 	}
 
@@ -448,8 +447,7 @@ class Visigate_View_As {
 					}
 					$name = $lang['translated_name'] ?? $lang['native_name'] ?? $lang_code;
 					$choices[ $home_url ] = ( is_string( $name ) && '' !== $name )
-						/* translators: %s: language name. */
-						? sprintf( __( 'Home page (%s)', 'visigate' ), $name )
+						? sprintf( /* translators: %s: language name. */ __( 'Home page (%s)', 'visigate' ), $name )
 						: __( 'Home page', 'visigate' );
 				}
 			}
@@ -478,8 +476,7 @@ class Visigate_View_As {
 					$language = apply_filters( 'wpml_post_language_details', null, $p->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own API filter.
 					$name     = $language['display_name'] ?? $language['language_code'] ?? '';
 					if ( is_string( $name ) && '' !== $name ) {
-						/* translators: 1: page title, 2: language name. */
-						$title = sprintf( __( '%1$s (%2$s)', 'visigate' ), $title, $name );
+						$title = sprintf( /* translators: 1: post title, 2: post type, ID and optional language. */ __( '%1$s (%2$s)', 'visigate' ), $title, $name );
 					}
 				}
 				$choices[ $url ] = $title;

@@ -23,10 +23,8 @@
 			return true;
 		}
 		var msg = sets > 1
-			/* translators: %d: number of places. */
-			? sprintf( __( 'The selected rule sets are used in %d places.', 'visigate' ), total )
-			/* translators: %d: number of places. */
-			: sprintf( __( 'This rule set is used in %d places.', 'visigate' ), total );
+			? sprintf( /* translators: %d: number of places. */ __( 'The selected rule sets are used in %d places.', 'visigate' ), total )
+			: sprintf( /* translators: %d: number of places. */ __( 'This rule set is used in %d places.', 'visigate' ), total );
 		msg += '\n\n' + __( 'Content that uses a deleted or trashed rule set is hidden from everyone until you choose another rule set. Continue?', 'visigate' );
 		return window.confirm( msg );
 	}

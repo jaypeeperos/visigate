@@ -465,7 +465,7 @@ class Visigate_Frontend {
 			array(
 				'id'    => 'visigate-preview',
 				/* translators: %s: plugin name */
-				'title' => sprintf( $on ? __( '%s: hide hidden content', 'visigate' ) : __( '%s: reveal hidden content', 'visigate' ), visigate_brand() ),
+				'title' => sprintf( $on ? __( '%s: hide hidden content', 'visigate' ) : /* translators: %s: plugin name */ __( '%s: reveal hidden content', 'visigate' ), visigate_brand() ),
 				'href'  => $on ? remove_query_arg( 'visigate_preview' ) : add_query_arg( 'visigate_preview', '1' ),
 			)
 		);
