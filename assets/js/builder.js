@@ -461,17 +461,36 @@
 
 	/* ------------------------------ inputs ------------------------------ */
 
+	// IDs for the tokens in a field. Saved items are matched first, so one whose name is not known
+	// (shown as #12) or whose plugin is inactive is kept until it is removed on purpose.
+	function tokenIds( tokens, saved, others, labelOf ) {
+		var ids = [];
+		tokens.forEach( function ( t ) {
+			var free = function ( id ) { return labelOf( id ) === t && ids.indexOf( id ) < 0; };
+			var id = saved.filter( free )[ 0 ];
+			if ( id === undefined ) {
+				id = others.filter( free )[ 0 ];
+			}
+			if ( id !== undefined ) {
+				ids.push( id );
+			}
+		} );
+		return ids;
+	}
+
 	function StaticTokens( p ) {
 		var cond = p.cond;
 		var opts = D.options[ p.schema.options ] || {};
-		var rev = {};
-		Object.keys( opts ).forEach( function ( k ) { rev[ opts[ k ] ] = k; } );
+		var keys = Object.keys( opts );
+		function labelOf( k ) {
+			return opts[ k ] || k;
+		}
 		return el( comp.FormTokenField, {
 			label: __( 'Values', 'visigate' ),
-			value: ( cond.value || [] ).map( function ( k ) { return opts[ k ] || k; } ),
-			suggestions: Object.keys( rev ),
+			value: ( cond.value || [] ).map( labelOf ),
+			suggestions: keys.map( labelOf ).filter( function ( l, i, all ) { return all.indexOf( l ) === i; } ),
 			onChange: function ( tokens ) {
-				p.onChange( { value: tokens.map( function ( t ) { return rev[ t ]; } ).filter( function ( x ) { return x !== undefined; } ) } );
+				p.onChange( { value: tokenIds( tokens, cond.value || [], keys, labelOf ) } );
 			},
 			__experimentalExpandOnFocus: true,
 			__experimentalShowHowTo: false,
@@ -511,15 +530,13 @@
 			suggestions: sugg[ 0 ],
 			onInputChange: search,
 			onChange: function ( tokens ) {
-				var ids = [];
+				var toInt = function ( id ) { return parseInt( id, 10 ); };
+				var ids = tokenIds( tokens, ( cond.value || [] ).map( toInt ), Object.keys( labels ).map( toInt ), labelOf );
 				var keep = {};
-				tokens.forEach( function ( t ) {
-					Object.keys( labels ).forEach( function ( id ) {
-						if ( labels[ id ] === t ) {
-							ids.push( parseInt( id, 10 ) );
-							keep[ id ] = t;
-						}
-					} );
+				ids.forEach( function ( id ) {
+					if ( labels[ id ] ) {
+						keep[ id ] = labels[ id ];
+					}
 				} );
 				p.onChange( { value: ids, labels: keep } );
 			},

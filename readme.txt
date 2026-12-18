@@ -4,7 +4,7 @@ Tags: conditional content, visibility, elementor, block editor, user role
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.5
+Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,9 +192,15 @@ Yes. Visigate Pro is a separate plugin sold outside WordPress.org. This plugin d
 
 == Changelog ==
 
-= 1.6.5 =
-* Fix: the Visigate visibility options on Appearance → Menus stayed in English even when a translation of Visigate was installed.
+= 1.6.8 =
+* Security: the Cache Check page test only loads pages on this site's own address and port, and no longer follows redirects to other sites.
+* Security: the Settings screen now follows Visigate Pro's client lock and the `visigate_user_can_manage` filter. Administrators who may not manage Visigate can no longer open or save it.
 * New: a translation template is included in `languages/visigate.pot`, and every message that contains a name or number now tells translators what it stands for.
+* Fix: on long pages, the inspector could leave out content that has rules because content without rules filled its list.
+* Fix: deleting the plugin now removes its settings and cached data from every site of a network. Rule sets are still kept.
+* Fix: in the rule builder, chosen items without a saved name (shown as #12) were removed without notice when you edited that field. They now stay until you remove them.
+* Fix: values from a plugin that is switched off, such as its post type, also stay when you edit the field.
+* Fix: the Visigate visibility options on Appearance → Menus stayed in English even when a translation of Visigate was installed.
 
 = 1.6.4 =
 * Changed: the plugin is now called "Visigate – Conditional Content by User Role". Features and settings are unchanged.
@@ -330,8 +336,8 @@ Initial release.
 
 == Upgrade Notice ==
 
-= 1.6.5 =
-Menu visibility options can now be translated, and a translation template is included.
+= 1.6.8 =
+Includes security fixes. If you use Visigate Pro, update both plugins together. Also fixes a rule builder problem that could remove chosen items from a condition when you edited it.
 
 = 1.6.4 =
 New plugin name only. No functional changes.

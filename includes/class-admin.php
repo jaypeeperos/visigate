@@ -20,9 +20,7 @@ class Visigate_Admin {
 		add_action( 'elementor/editor/v2/scripts/enqueue', array( __CLASS__, 'enqueue_elementor_atomic' ) );
 		add_filter(
 			'option_page_capability_visigate',
-			function () {
-				return 'manage_options'; // Only administrators change Visigate settings.
-			}
+			'visigate_settings_capability' // Only administrators who may manage Visigate change its settings.
 		);
 	}
 
@@ -41,7 +39,7 @@ class Visigate_Admin {
 			/* translators: %s: plugin name */
 			sprintf( __( '%s Settings', 'visigate' ), visigate_brand() ),
 			__( 'Settings', 'visigate' ),
-			'manage_options',
+			visigate_settings_capability(),
 			'visigate-settings',
 			array( __CLASS__, 'render_settings' )
 		);
@@ -54,6 +52,11 @@ class Visigate_Admin {
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => function ( $in ) {
+					// WordPress's own options.php screen can save any option, so check here as well.
+					if ( is_user_logged_in() && ! current_user_can( visigate_capability() ) ) {
+						$old = get_option( self::OPTION, array() );
+						return is_array( $old ) ? $old : array();
+					}
 					return array(
 						'auto_nocache'  => empty( $in['auto_nocache'] ) ? 0 : 1,
 						'admin_preview' => empty( $in['admin_preview'] ) ? 0 : 1,

@@ -251,6 +251,53 @@ class Visigate_Cache_Check {
 		return array( 'cache-control', 'age', 'expires', 'x-cache', 'x-cache-status', 'x-cache-hits', 'cf-cache-status', 'x-litespeed-cache', 'x-litespeed-cache-control', 'x-proxy-cache', 'x-kinsta-cache', 'x-sg-cache', 'x-varnish', 'x-wpe-cached', 'x-rocket-nginx-serving-static', 'x-nginx-cache', 'x-powered-by', 'x-cache-enabled', 'x-ac', 'x-wp-cf-super-cache', 'server', 'via' );
 	}
 
+	/** Is this an address of this site, on the port the site itself uses? */
+	private static function on_this_site( $url ) {
+		$u    = wp_parse_url( (string) $url );
+		$home = wp_parse_url( home_url( '/' ) );
+		if ( empty( $u['host'] ) || empty( $home['host'] ) || isset( $u['user'] ) || isset( $u['pass'] ) ) {
+			return false;
+		}
+		$scheme = strtolower( $u['scheme'] ?? '' );
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) || strtolower( $u['host'] ) !== strtolower( $home['host'] ) ) {
+			return false;
+		}
+		$ports     = array( 'http' => 80, 'https' => 443 );
+		$port      = (int) ( $u['port'] ?? $ports[ $scheme ] );
+		$home_port = (int) ( $home['port'] ?? $ports[ strtolower( $home['scheme'] ?? 'http' ) ] ?? 80 );
+		// http:// and https:// on their usual ports are the same site (one normally redirects to the other).
+		return $port === $home_port || ( in_array( $port, $ports, true ) && in_array( $home_port, $ports, true ) );
+	}
+
+	/** Load a page as a logged-out visitor, following up to 3 redirects as long as they stay on this site. */
+	private static function fetch( $url ) {
+		for ( $hop = 0; $hop <= 3; $hop++ ) {
+			// No cookies are sent, so the page is fetched as a logged-out visitor.
+			$res = wp_remote_get(
+				$url,
+				array(
+					'timeout'     => 15,
+					'redirection' => 0,
+					'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter for loopback requests.
+					'user-agent'  => 'Mozilla/5.0 (Visigate cache check; ' . home_url( '/' ) . ')',
+				)
+			);
+			if ( is_wp_error( $res ) ) {
+				return $res;
+			}
+			$location = wp_remote_retrieve_header( $res, 'location' );
+			$location = is_array( $location ) ? (string) end( $location ) : (string) $location;
+			if ( '' === $location || ! in_array( (int) wp_remote_retrieve_response_code( $res ), array( 301, 302, 303, 307, 308 ), true ) ) {
+				return $res;
+			}
+			$url = WP_Http::make_absolute_url( $location, $url );
+			if ( ! self::on_this_site( $url ) ) {
+				return new WP_Error( 'visigate_offsite', __( 'This page redirects to another site, so it was not tested.', 'visigate' ) );
+			}
+		}
+		return new WP_Error( 'visigate_redirects', __( 'This page redirects too many times, so it was not tested.', 'visigate' ) );
+	}
+
 	public static function handle_test() {
 		check_admin_referer( 'visigate_cache_test' );
 		if ( ! current_user_can( visigate_capability() ) ) {
@@ -258,24 +305,14 @@ class Visigate_Cache_Check {
 		}
 		$url  = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
 		$url  = '' !== $url ? $url : home_url( '/' );
-		$home = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		if ( wp_parse_url( $url, PHP_URL_HOST ) !== $home ) {
+		if ( ! self::on_this_site( $url ) ) {
 			set_transient( self::transient_key(), array( 'url' => $url, 'error' => __( 'Only pages on this site can be tested.', 'visigate' ) ), 15 * MINUTE_IN_SECONDS );
 			wp_safe_redirect( self::page_url() );
 			exit;
 		}
 		$runs = array();
 		for ( $i = 0; $i < 2; $i++ ) {
-			// No cookies are sent, so the page is fetched as a logged-out visitor.
-			$res = wp_remote_get(
-				$url,
-				array(
-					'timeout'     => 15,
-					'redirection' => 3,
-					'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter for loopback requests.
-					'user-agent'  => 'Mozilla/5.0 (Visigate cache check; ' . home_url( '/' ) . ')',
-				)
-			);
+			$res = self::fetch( $url );
 			if ( is_wp_error( $res ) ) {
 				$runs[] = array( 'error' => $res->get_error_message() );
 				continue;

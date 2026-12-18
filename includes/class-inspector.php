@@ -17,10 +17,12 @@ class Visigate_Inspector {
 
 	const COOKIE = 'visigate_inspect';
 	const PARAM  = 'visigate_inspect';
-	const MAX    = 200;
+	const MAX    = 200;  // Items listed in the panel.
+	const TRACK  = 5000; // Items remembered while the page renders, most of them without rules.
 
 	private static $on         = null;
 	private static $entries    = array();
+	private static $with_rules = 0;
 	private static $stack      = array();
 	private static $sets       = array();
 	private static $explaining = false;
@@ -162,7 +164,8 @@ class Visigate_Inspector {
 		}
 		$key = '' !== (string) ( $source['key'] ?? '' ) ? (string) $source['key'] : md5( wp_json_encode( $source ) );
 		if ( ! isset( self::$entries[ $key ] ) ) {
-			if ( count( self::$entries ) >= self::MAX ) {
+			// Content without rules must not use up the list: only content with rules counts towards it.
+			if ( self::$with_rules >= self::MAX || count( self::$entries ) >= self::TRACK ) {
 				self::$stack[] = null;
 				return;
 			}
@@ -201,7 +204,7 @@ class Visigate_Inspector {
 		if ( self::$stack ) {
 			return end( self::$stack );
 		}
-		if ( ! isset( self::$entries['other'] ) && count( self::$entries ) < self::MAX ) {
+		if ( ! isset( self::$entries['other'] ) && self::$with_rules < self::MAX ) {
 			self::$entries['other'] = array(
 				'n'         => count( self::$entries ) + 1,
 				'kind'      => 'other',
@@ -222,6 +225,9 @@ class Visigate_Inspector {
 		$key = self::current_key();
 		if ( null === $key || ! isset( self::$entries[ $key ] ) ) {
 			return;
+		}
+		if ( ! self::$entries[ $key ]['parts'] ) {
+			++self::$with_rules;
 		}
 		$id = md5( wp_json_encode( array( $part['title'], $part['rules_hash'], $part['subject'] ) ) );
 		self::$entries[ $key ]['parts'][ $id ] = $part;
@@ -351,6 +357,16 @@ class Visigate_Inspector {
 			}
 		}
 		unset( $entry );
+		if ( count( $entries ) > self::MAX ) {
+			// Keep everything that has rules and fill the rest of the list with other content, in page order.
+			$room    = max( 0, self::MAX - self::$with_rules );
+			$entries = array_filter(
+				$entries,
+				static function ( $e ) use ( &$room ) {
+					return $e['parts'] || $room-- > 0;
+				}
+			);
+		}
 		return array_values( $entries );
 	}
 

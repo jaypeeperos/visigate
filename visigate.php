@@ -3,7 +3,7 @@
  * Plugin Name:       Visigate – Conditional Content by User Role
  * Plugin URI:        https://persjay.com/plugins/visigate/
  * Description:       Show or hide any block, Elementor element or menu item by user, role, login status, device, URL parameter, cookie, referrer, page type, category, tag, or time. Visual rule builder, server-side evaluation, zero front-end JavaScript.
- * Version:           1.6.5
+ * Version:           1.6.8
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Jaypee Peros
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VISIGATE_VERSION', '1.6.5' );
+define( 'VISIGATE_VERSION', '1.6.8' );
 define( 'VISIGATE_FILE', __FILE__ );
 define( 'VISIGATE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VISIGATE_URL', plugin_dir_url( __FILE__ ) );
@@ -45,6 +45,14 @@ function visigate_brand() {
  */
 function visigate_capability() {
 	return 'visigate_manage';
+}
+
+/**
+ * Capability for the settings screens: administrators only, and only those who may manage Visigate.
+ * Anyone the `visigate_user_can_manage` filter refuses (such as Visigate Pro's client lock) is refused here too.
+ */
+function visigate_settings_capability() {
+	return current_user_can( visigate_capability() ) ? 'manage_options' : visigate_capability();
 }
 
 add_filter(

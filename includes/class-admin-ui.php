@@ -175,7 +175,7 @@ class Visigate_Admin_UI {
 			}
 			$known[ $slug ] = array( 'label' => wp_strip_all_tags( (string) $item[0] ), 'url' => self::page_url( $slug ) );
 		}
-		if ( current_user_can( 'manage_options' ) ) {
+		if ( current_user_can( visigate_settings_capability() ) ) {
 			$known['visigate-settings'] = array( 'label' => __( 'Settings', 'visigate' ), 'url' => self::page_url( 'visigate-settings' ) );
 		}
 		return apply_filters( 'visigate_admin_tabs', $known );
