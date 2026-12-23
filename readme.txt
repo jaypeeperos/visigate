@@ -4,7 +4,7 @@ Tags: conditional content, visibility, elementor, block editor, user role
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.8
+Stable tag: 1.6.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,9 @@ Yes. Visigate Pro is a separate plugin sold outside WordPress.org. This plugin d
 
 == Changelog ==
 
+= 1.6.9 =
+* Security: if a rule used something that no longer exists, such as a deleted user role, saving that rule again removed it without notice. When it was the only choice in the condition, the condition was then ignored and the content could be shown to everyone. The choice is now kept, and simply matches nobody. If you deleted a user role in the past, check the rules that used it.
+
 = 1.6.8 =
 * Security: the Cache Check page test only loads pages on this site's own address and port, and no longer follows redirects to other sites.
 * Security: the Settings screen now follows Visigate Pro's client lock and the `visigate_user_can_manage` filter. Administrators who may not manage Visigate can no longer open or save it.
@@ -335,6 +338,9 @@ Pro conditions moved to the separate Visigate Pro add-on; unknown conditions now
 Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.9 =
+Security fix: saving a rule that used a deleted user role could show its content to everyone. If you deleted a role in the past, check the rules that used it.
 
 = 1.6.8 =
 Includes security fixes. If you use Visigate Pro, update both plugins together. Also fixes a rule builder problem that could remove chosen items from a condition when you edited it.

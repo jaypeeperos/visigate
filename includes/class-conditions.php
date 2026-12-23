@@ -395,7 +395,15 @@ class Visigate_Conditions {
 						return (bool) preg_match( '/^[a-z0-9_-]{1,20}$/D', $slug );
 					} ) );
 				}
-				if ( $s['options'] && isset( $opts[ $s['options'] ] ) ) {
+				// Any other list can lose entries too (a deleted role, a removed shipping class). Dropping the last
+				// one would leave the condition empty, which is ignored, and show the content to everyone. A kept
+				// value that no longer exists simply never matches.
+				if ( ! in_array( $s['options'], array( 'devices', 'page_types', 'weekdays' ), true ) ) {
+					return array_values( array_filter( $v, function ( $x ) {
+						return '' !== $x && strlen( $x ) <= 200;
+					} ) );
+				}
+				if ( isset( $opts[ $s['options'] ] ) ) {
 					$v = array_values( array_intersect( $v, array_map( 'strval', array_keys( $opts[ $s['options'] ] ) ) ) );
 				}
 				return $v;
